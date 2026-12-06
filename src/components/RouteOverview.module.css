@@ -1,0 +1,193 @@
+.map {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.casing,
+.line,
+.dots {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.casing {
+  stroke: var(--white);
+  stroke-width: 20;
+}
+.line {
+  stroke: #2264cf;
+  stroke-width: 12;
+}
+.dots {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 4.5;
+  stroke-dasharray: 0.1 20;
+  animation: march 1.1s linear infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -20.1;
+  }
+}
+.floorGlow {
+  fill: rgba(29, 107, 77, 0.2);
+  stroke: var(--green-map);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+
+/* overlays sit on a map point (left/top), so each is a zero-size anchor */
+.label,
+.pick,
+.pin,
+.you {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.label {
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: #46526a;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 6px #fff;
+}
+
+.pick img {
+  position: absolute;
+  left: -12px;
+  top: -30px;
+  width: 24px;
+  max-width: none;
+  height: 24px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--white);
+  border: 2px solid var(--white);
+  box-shadow: 0 2px 6px rgba(10, 30, 80, 0.3);
+}
+.pick img[data-fit='contain'] {
+  object-fit: contain;
+}
+.pick::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -7px;
+  width: 2px;
+  height: 7px;
+  background: var(--white);
+}
+
+.pin {
+  z-index: 1;
+}
+.pin::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 16px;
+  background: var(--green-map);
+}
+.pin span {
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px 0 3px;
+  border-radius: 999px;
+  background: var(--green-map);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(16, 60, 42, 0.3);
+}
+.pin b {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  min-width: 24px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green-map);
+  font-size: 10px;
+}
+
+.you {
+  z-index: 2;
+}
+.you::before,
+.you::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+}
+.you::before {
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  background: rgba(31, 111, 229, 0.3);
+  animation: ping 1.8s var(--ease-out) infinite;
+}
+.you::after {
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: #1f6fe5;
+  border: 2.5px solid var(--white);
+  box-shadow: 0 2px 5px rgba(10, 40, 100, 0.35);
+}
+.hereTag {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #1f6fe5;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(10, 40, 100, 0.3);
+}
+@keyframes ping {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots,
+  .you::before {
+    animation: none;
+  }
+}
