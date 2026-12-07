@@ -9,6 +9,7 @@ import purhusDesk from './assets/img/purhus-desk.png'
 import chairTable from './assets/img/chair-table.png'
 import upholstery from './assets/img/upholstery.png'
 import instoreChair from './assets/img/instore-chair.png'
+import kioskCamera from './assets/img/kiosk-camera-phone-chair.jpg'
 import swatchGrey from './assets/img/swatch-darkgrey.png'
 import swatchOffwhite from './assets/img/swatch-offwhite.png'
 import blog1 from './assets/img/blog-1.png'
@@ -29,6 +30,7 @@ export const img = {
   chairTable,
   upholstery,
   instoreChair,
+  kioskCamera,
   swatchGrey,
   swatchOffwhite,
 }

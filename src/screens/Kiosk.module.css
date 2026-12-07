@@ -566,8 +566,38 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: rotate(-4deg) scale(0.82);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  object-position: 46% 50%;
+}
+.liveBadge {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  background: rgba(15, 27, 51, 0.62);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.liveBadge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 0 6px var(--red);
+  animation: livePulse 1.6s var(--ease-in-out) infinite;
+}
+@keyframes livePulse {
+  50% {
+    opacity: 0.45;
+  }
 }
 .corner {
   position: absolute;
@@ -1053,7 +1083,8 @@
   .phoneMock,
   .pointDown,
   .caret,
-  .ticket {
+  .ticket,
+  .liveBadge i {
     animation: none;
   }
 }
