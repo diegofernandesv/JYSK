@@ -299,9 +299,6 @@ export function KioskScan() {
                 src={img.kioskCamera}
                 alt="Live kiosk camera view of a shopper holding a phone with a photo of the PURHUS dining chair"
               />
-              <span className={s.liveBadge} aria-hidden="true">
-                <i /> LIVE
-              </span>
               <span className={s.corner} data-c="tl" />
               <span className={s.corner} data-c="tr" />
               <span className={s.corner} data-c="bl" />
