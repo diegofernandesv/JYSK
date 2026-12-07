@@ -11,6 +11,15 @@ import upholstery from './assets/img/upholstery.png'
 import instoreChair from './assets/img/instore-chair.png'
 import kioskCamera from './assets/img/kiosk-camera-phone-chair.jpg'
 import wishlistQrPhone from './assets/img/wishlist-qr-phone.png'
+import heroArmchair from './assets/img/hero-armchair.png'
+import heroSideTable from './assets/img/hero-side-table.png'
+import heroLamp from './assets/img/hero-lamp.png'
+import heroVase from './assets/img/hero-vase.png'
+import catBedroom from './assets/img/cat-bedroom.png'
+import catDining from './assets/img/cat-dining.png'
+import catLiving from './assets/img/cat-living.png'
+import catStorage from './assets/img/cat-storage.png'
+import catDecor from './assets/img/cat-decor.png'
 import swatchGrey from './assets/img/swatch-darkgrey.png'
 import swatchOffwhite from './assets/img/swatch-offwhite.png'
 import blog1 from './assets/img/blog-1.png'
@@ -33,6 +42,15 @@ export const img = {
   instoreChair,
   kioskCamera,
   wishlistQrPhone,
+  heroArmchair,
+  heroSideTable,
+  heroLamp,
+  heroVase,
+  catBedroom,
+  catDining,
+  catLiving,
+  catStorage,
+  catDecor,
   swatchGrey,
   swatchOffwhite,
 }

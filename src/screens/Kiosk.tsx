@@ -8,6 +8,7 @@ import { fmt, img, product } from '../data'
 import { eta, metres, picks, steps, total } from '../storeRoute'
 import { useApp } from '../state'
 import s from './Kiosk.module.css'
+import h from './KioskHome.module.css'
 
 /* ---------- shared bits ---------- */
 
@@ -21,15 +22,6 @@ const results: Result[] = [
   { id: 'tbl-1', name: 'Dining table oak look/black 90x160', image: img.chairTable, fit: 'cover', price: 249, was: 329, rating: 4.6, reviews: 41, code: 'D5', dept: 'Dining', stock: 'On display · 4 in the warehouse' },
   { id: 'cushion-1', name: 'Seat cushion boucle off-white 40x40', image: img.upholstery, fit: 'cover', price: 9, rating: 4.4, reviews: 63, code: 'D6', dept: 'Dining', stock: 'On display · 30 in the warehouse' },
   { id: 'desk', name: 'Desk chair PURHUS off-white/chrome', image: img.purhusDesk, fit: 'contain', price: 60, was: 79.99, rating: 0, reviews: 0, code: 'B2', dept: 'Home office', stock: 'On display · 5 in the warehouse' },
-]
-
-const departments = [
-  { name: 'Bedroom', codes: 'B1–B6', icon: 'home', tone: '#e8eef8' },
-  { name: 'Living', codes: 'L1–L5', icon: 'heart', tone: '#eef4ea' },
-  { name: 'Dining', codes: 'D1–D6', icon: 'gift', tone: '#f6efe4' },
-  { name: 'Storage', codes: 'S1–S4', icon: 'cube', tone: '#efeef6' },
-  { name: 'Garden', codes: 'G1–G3', icon: 'sparkle', tone: '#e6f2ee' },
-  { name: 'Weekly offers', codes: 'By the entrance', icon: 'flame', tone: '#fdecec' },
 ]
 
 function useClock() {
@@ -46,6 +38,35 @@ function KioskShell({ children, home = false }: { children: ReactNode; home?: bo
   const { go, store, showToast } = useApp()
   const time = useClock()
   const [lang, setLang] = useState<'EN' | 'DA'>('EN')
+  if (home) {
+    return (
+      <div className={`${s.shell} ${h.shell}`}>
+        <header className={h.top}>
+          <img src={logo} alt="JYSK" className={h.logo} />
+          <span className={h.topSep} aria-hidden />
+          <div className={h.topText}>
+            <b>Store guide</b>
+            <span>JYSK {store?.short ?? 'Viby J'}</span>
+          </div>
+          <span className={h.time}>{time}</span>
+        </header>
+
+        <main className={h.main}>{children}</main>
+
+        <footer className={h.foot}>
+          <span className={h.need}>
+            <Icon name="info" size={24} strokeWidth={1.8} /> Need help?
+          </span>
+          <span className={h.footSep} aria-hidden />
+          <button className={h.call} onClick={() => showToast('A colleague is on the way to the kiosk')}>
+            <Icon name="headset" size={20} strokeWidth={1.8} /> Call for assistance
+          </button>
+          <span className={h.footSep} aria-hidden />
+          <LangPicker lang={lang} setLang={setLang} />
+        </footer>
+      </div>
+    )
+  }
   return (
     <div className={s.shell}>
       <header className={s.top}>
@@ -67,11 +88,9 @@ function KioskShell({ children, home = false }: { children: ReactNode; home?: bo
       <main className={s.content}>{children}</main>
 
       <footer className={s.help}>
-        {!home && (
-          <button className={s.startOver} onClick={() => go('kioskHome')}>
-            <Icon name="home" size={18} strokeWidth={2.2} /> Start over
-          </button>
-        )}
+        <button className={s.startOver} onClick={() => go('kioskHome')}>
+          <Icon name="home" size={18} strokeWidth={2.2} /> Start over
+        </button>
         <button className={s.callBtn} onClick={() => showToast('A colleague is on the way to the kiosk')}>
           <Icon name="info" size={18} strokeWidth={2.2} /> Need help? Call a colleague
         </button>
@@ -79,6 +98,62 @@ function KioskShell({ children, home = false }: { children: ReactNode; home?: bo
     </div>
   )
 }
+
+function DkFlag() {
+  return (
+    <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden style={{ flex: 'none', borderRadius: 2, boxShadow: '0 0 0 1px rgba(0,0,0,.12)' }}>
+      <rect width="22" height="16" fill="#c8102e" />
+      <path d="M7 0v16M0 8h22" stroke="#fff" strokeWidth="3" />
+    </svg>
+  )
+}
+
+/** Home footer language picker. Like the EN/DA switch on the other kiosk screens, it only changes the selected state: the prototype has no Danish copy. */
+function LangPicker({ lang, setLang }: { lang: 'EN' | 'DA'; setLang: (l: 'EN' | 'DA') => void }) {
+  const [open, setOpen] = useState(false)
+  const label = { EN: 'English', DA: 'Dansk' } as const
+  return (
+    <div
+      className={h.lang}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+    >
+      <button className={h.langBtn} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <DkFlag /> {label[lang]} <Icon name="chevronDown" size={18} />
+      </button>
+      {open && (
+        <div className={h.langMenu} role="menu" aria-label="Language">
+          {(['EN', 'DA'] as const).map((l) => (
+            <button
+              key={l}
+              role="menuitemradio"
+              aria-checked={lang === l}
+              onClick={() => {
+                setLang(l)
+                setOpen(false)
+              }}
+            >
+              <DkFlag /> {label[l]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Gap({ min, grow }: { min: number; grow: number }) {
+  return <div aria-hidden style={{ flex: `${grow} 1 ${min}px` }} />
+}
+
+/** `fit` caps each picture the way the reference shows it: wide pieces by width, tall ones by height. */
+const categories = [
+  { name: 'Bedroom', image: img.catBedroom, fit: { maxWidth: 74 } },
+  { name: 'Dining', image: img.catDining, fit: { maxHeight: 60 } },
+  { name: 'Living', image: img.catLiving, fit: { maxWidth: 74 } },
+  { name: 'Storage', image: img.catStorage, fit: { maxWidth: 62 } },
+  { name: 'Home decor', image: img.catDecor, fit: { maxHeight: 66 } },
+]
 
 function DisplayCode({ code, big = false }: { code: string; big?: boolean }) {
   return (
@@ -91,80 +166,111 @@ function DisplayCode({ code, big = false }: { code: string; big?: boolean }) {
 /* ---------- 1. Home ---------- */
 
 export function KioskHome() {
-  const { go, showToast } = useApp()
+  const { go, showToast, store } = useApp()
+  const [q, setQ] = useState('')
   const openScan = (tab: 'wishlist' | 'photo') => {
     sessionStorage.setItem(SCAN_TAB, tab)
     go('kioskScan')
   }
-  const search = (q: string) => {
-    sessionStorage.setItem(QUERY, q)
+  const search = (query: string) => {
+    sessionStorage.setItem(QUERY, query)
     go('kioskSearch')
   }
   return (
     <KioskShell home>
-      <section className={s.hero}>
-        <p className={s.heroKicker}>Hej! Welcome to JYSK Viby J</p>
-        <h1>What are you looking for today?</h1>
-        <button className={s.searchField} onClick={() => search('dining chair')}>
-          <Icon name="search" size={24} />
-          <span>Search products, e.g. “dining chair”</span>
-          <span className={s.searchGo}>Search</span>
+      <section className={h.hero}>
+        <div className={h.art} aria-hidden>
+          <span className={h.arch} />
+          <img className={h.vase} src={img.heroVase} alt="" />
+          <img className={h.table} src={img.heroSideTable} alt="" />
+          <img className={h.lamp} src={img.heroLamp} alt="" />
+          <img className={h.chair} src={img.heroArmchair} alt="" />
+        </div>
+        <div className={h.heroText}>
+          <p className={h.welcome}>Welcome to JYSK {store?.short ?? 'Viby J'}</p>
+          <h1>Find products fast</h1>
+          <p className={h.lede}>Search, scan your wishlist or take a photo to find what you need.</p>
+        </div>
+      </section>
+
+      <Gap min={1} grow={1.2} />
+      <form
+        className={h.search}
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault()
+          search(q.trim() || 'dining chair')
+        }}
+      >
+        <Icon name="search" size={24} />
+        <label className={h.sr} htmlFor="kiosk-search">
+          Search for a product or item number
+        </label>
+        <input id="kiosk-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search for a product or item number" autoComplete="off" enterKeyHint="search" />
+        <button type="submit" className={h.searchGo}>
+          Search <Icon name="arrowRight" size={20} strokeWidth={2.4} />
         </button>
-        <div className={s.heroAlt}>
-          <button onClick={() => openScan('wishlist')}>
-            <span className={s.altIcon}>
-              <Icon name="qr" size={26} strokeWidth={2} />
-            </span>
-            <span>
-              <b>Scan your wishlist</b>
-              <span>Show the QR from your JYSK account</span>
-            </span>
-          </button>
-          <button onClick={() => openScan('photo')}>
-            <span className={s.altIcon}>
-              <Icon name="camera" size={26} strokeWidth={2} />
-            </span>
-            <span>
-              <b>Search with a photo</b>
-              <span>Hold up a picture or screenshot</span>
-            </span>
-          </button>
-        </div>
+      </form>
+
+      <Gap min={29} grow={1} />
+      <div className={h.cards}>
+        <button className={`${h.card} ${h.cardWish}`} onClick={() => openScan('wishlist')}>
+          <span className={h.cardIcon}>
+            <Icon name="grid" size={42} strokeWidth={1.6} />
+          </span>
+          <h3>
+            Scan your
+            <br />
+            wishlist
+          </h3>
+          <span className={h.cardGo} aria-hidden>
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </span>
+          <svg className={h.sparks} viewBox="0 0 26 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+            <path d="M14 2l7 9M2 17l15 3M4 30l11-9" />
+          </svg>
+          <img className={h.phone} src={img.wishlistQrPhone} alt="" />
+        </button>
+        <button className={`${h.card} ${h.cardPhoto}`} onClick={() => openScan('photo')}>
+          <span className={h.cardIcon}>
+            <Icon name="camera" size={46} strokeWidth={1.4} />
+          </span>
+          <h3>
+            Search with
+            <br />
+            a photo
+          </h3>
+          <span className={h.cardGo} aria-hidden>
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </span>
+          <span className={h.frame} aria-hidden>
+            <i />
+            <i />
+            <i />
+            <i />
+            <img src={img.catDining} alt="" />
+          </span>
+        </button>
+      </div>
+
+      <Gap min={26} grow={1.2} />
+      <section className={h.cats}>
+        <h2>Browse by category</h2>
+        <ul className={h.tiles}>
+          {categories.map((c) => (
+            <li key={c.name}>
+              <button className={h.tile} onClick={() => (c.name === 'Dining' ? search('Dining') : showToast('Prototype: try Dining to see the route to PURHUS'))}>
+                <span className={h.pic}>
+                  <img src={c.image} alt="" style={c.fit} />
+                </span>
+                <span>{c.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className={s.section}>
-        <h2>Browse departments</h2>
-        <div className={s.depts}>
-          {departments.map((d) => (
-            <button
-              key={d.name}
-              className={s.dept}
-              style={{ background: d.tone }}
-              onClick={() => (d.name === 'Dining' ? search('Dining') : showToast(`Prototype: try Dining to see the route to PURHUS`))}
-            >
-              <Icon name={d.icon} size={24} strokeWidth={2} />
-              <b>{d.name}</b>
-              <span>{d.codes}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className={s.section}>
-        <h2>Popular in Viby J this week</h2>
-        <div className={s.popular}>
-          {results.slice(0, 3).map((r) => (
-            <button key={r.id} className={s.popItem} onClick={() => (r.match ? go('kioskRoute') : showToast('Prototype: PURHUS off-white has the full route'))}>
-              <img src={r.image} alt="" data-fit={r.fit} />
-              <b>{r.name}</b>
-              <span className={s.popPrice}>
-                <strong data-sale={r.was !== undefined}>{fmt(r.price)}</strong>
-                <DisplayCode code={r.code} />
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
+      <Gap min={30} grow={1.3} />
     </KioskShell>
   )
 }
