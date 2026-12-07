@@ -516,8 +516,8 @@
   text-align: center;
 }
 .wishlistPhone {
-  width: min(240px, 62vw);
-  height: auto;
+  width: auto;
+  height: clamp(240px, 35vh, 400px);
   filter: drop-shadow(0 12px 24px rgba(14, 44, 104, 0.25));
 }
 .viewfinder {
