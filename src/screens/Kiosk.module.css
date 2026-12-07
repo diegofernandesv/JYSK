@@ -515,44 +515,10 @@
   padding: 8px 32px;
   text-align: center;
 }
-.phoneMock {
-  width: 170px;
-  height: 300px;
-  padding: 10px;
-  border-radius: 28px;
-  background: #1c1c1f;
-  box-shadow: 0 12px 30px rgba(15, 27, 51, 0.25);
-  animation: hover 2.4s var(--ease-in-out) infinite;
-}
-.scanStage[data-state='scanning'] .phoneMock {
-  animation: dip 1.4s var(--ease-in-out);
-}
-@keyframes hover {
-  50% {
-    transform: translateY(8px);
-  }
-}
-@keyframes dip {
-  50% {
-    transform: translateY(40px) scale(0.96);
-  }
-}
-.phoneMockScreen {
-  height: 100%;
-  border-radius: 20px;
-  background: var(--white);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.phoneMockScreen > span {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--blue);
+.wishlistPhone {
+  width: min(240px, 62vw);
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(14, 44, 104, 0.25));
 }
 .viewfinder {
   position: relative;
@@ -1049,7 +1015,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phoneMock,
   .pointDown,
   .caret,
   .ticket {

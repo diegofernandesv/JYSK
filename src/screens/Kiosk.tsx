@@ -286,13 +286,11 @@ export function KioskScan() {
       {state !== 'done' ? (
         <div className={s.scanStage} data-state={state}>
           {tab === 'wishlist' ? (
-            <div className={s.phoneMock}>
-              <div className={s.phoneMockScreen}>
-                <span>My JYSK</span>
-                <QrCode size={110} seed={2402} />
-                <small>Wishlist · 3 items</small>
-              </div>
-            </div>
+            <img
+              className={s.wishlistPhone}
+              src={img.wishlistQrPhone}
+              alt="iPhone showing the My JYSK app: a wishlist QR code for My wishlist, 3 items (two dining chairs and a desk chair)."
+            />
           ) : (
             <div className={s.viewfinder}>
               <img
