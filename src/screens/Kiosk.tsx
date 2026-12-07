@@ -391,25 +391,21 @@ export function KioskScan() {
 
       {state !== 'done' ? (
         <div className={s.scanStage} data-state={state}>
-          {tab === 'wishlist' ? (
+          <div className={s.viewfinder} data-tab={tab}>
             <img
-              className={s.wishlistPhone}
-              src={img.wishlistQrPhone}
-              alt="iPhone showing the My JYSK app: a wishlist QR code for My wishlist, 3 items (two dining chairs and a desk chair)."
+              src={tab === 'wishlist' ? img.kioskCameraWishlist : img.kioskCamera}
+              alt={
+                tab === 'wishlist'
+                  ? 'Kiosk camera view: a shopper holding up a phone showing the My JYSK wishlist QR code.'
+                  : 'Live kiosk camera view of a shopper holding a phone with a photo of the PURHUS dining chair'
+              }
             />
-          ) : (
-            <div className={s.viewfinder}>
-              <img
-                src={img.kioskCamera}
-                alt="Live kiosk camera view of a shopper holding a phone with a photo of the PURHUS dining chair"
-              />
-              <span className={s.corner} data-c="tl" />
-              <span className={s.corner} data-c="tr" />
-              <span className={s.corner} data-c="bl" />
-              <span className={s.corner} data-c="br" />
-              <span className={s.scanLine} />
-            </div>
-          )}
+            <span className={s.corner} data-c="tl" />
+            <span className={s.corner} data-c="tr" />
+            <span className={s.corner} data-c="bl" />
+            <span className={s.corner} data-c="br" />
+            <span className={s.scanLine} />
+          </div>
           <p className={s.scanText}>
             {tab === 'wishlist' ? (
               <>

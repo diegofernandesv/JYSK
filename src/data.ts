@@ -10,6 +10,7 @@ import chairTable from './assets/img/chair-table.png'
 import upholstery from './assets/img/upholstery.png'
 import instoreChair from './assets/img/instore-chair.png'
 import kioskCamera from './assets/img/kiosk-camera-phone-chair.jpg'
+import kioskCameraWishlist from './assets/img/kiosk-camera-phone-wishlist.jpg'
 import wishlistQrPhone from './assets/img/wishlist-qr-phone.png'
 import heroArmchair from './assets/img/hero-armchair.png'
 import heroSideTable from './assets/img/hero-side-table.png'
@@ -41,6 +42,7 @@ export const img = {
   upholstery,
   instoreChair,
   kioskCamera,
+  kioskCameraWishlist,
   wishlistQrPhone,
   heroArmchair,
   heroSideTable,
