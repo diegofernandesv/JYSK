@@ -34,3 +34,7 @@ route over to the phone. The kiosk returns to its home screen after 60 s on the 
 
 Screens 1–7 follow the Figma designs; the hot & cold game, scan, product details and outcome screens are
 lighter-fidelity additions in the same style. Scanning and walking are simulated (tap to scan; the live walk plays by itself; hot & cold uses Turn / Walk buttons).
+
+## Credits
+
+- Device frame: openbezels (MIT), © Aryan Patil

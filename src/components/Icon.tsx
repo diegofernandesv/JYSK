@@ -72,6 +72,9 @@ const line: Record<string, string> = {
   share: 'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6',
   gift: 'M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',
   walk: 'M13 4a1.5 1.5 0 1 0 0-.01M10 21l2-6 2 2v4M8 11l3-3 3 2 2 3M11 8l-1 5',
+  arrowRight: 'M5 12h14m-6-6 6 6-6 6',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  headset: 'M4 15v-3a8 8 0 0 1 16 0v3M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1zM19 19c0 2-3 2.5-6 2.5',
 }
 
 export type IconName = JyskName | keyof typeof line
