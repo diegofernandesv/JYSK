@@ -103,7 +103,6 @@ img { display: block; }
 .brandrow { position: absolute; left: 140px; top: 120px; display: flex; align-items: center; gap: 22px; font-size: 30px; font-weight: 700; letter-spacing: .08em; }
 .brandrow img { height: 60px; width: auto; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
 .brandrow .x { color: var(--mute); font-weight: 400; }
-.brandrow .yr { padding: 6px 18px; border-radius: 999px; border: 2px solid var(--line); font-size: 24px; color: var(--mute); }
 .hero { position: absolute; left: 140px; top: 290px; font-size: 136px; line-height: 1.0; font-weight: 700; letter-spacing: -.02em; }
 .hero > .rv { display: block; }
 .hero > .rv:first-child { color: var(--accent); }
@@ -319,12 +318,6 @@ nav#nav button.on { background: rgba(255, 255, 255, .22); }
 .pn { position: absolute; bottom: 520px; left: calc(var(--n) - 160px); width: 320px; text-align: center; font-size: 52px; font-weight: 700; }
 .pn.acc { color: var(--accent); }
 .pf { position: absolute; top: 650px; left: calc(var(--n) - 150px); width: 300px; text-align: center; font-size: 30px; line-height: 1.3; color: var(--mute); text-wrap: balance; }
-/* Process step 3: Research up close, with the store employee's words */
-#process.focus .later.in { opacity: .25; }
-.eq { position: absolute; left: 210px; top: 770px; }
-.ebub { position: relative; width: 900px; padding: 30px 44px; border-radius: 34px; background: #fff; color: var(--ink); font-size: 40px; line-height: 1.25; font-weight: 700; text-wrap: balance; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
-.ebub::after { content: ''; position: absolute; left: 72px; top: -26px; width: 36px; height: 30px; background: #fff; clip-path: polygon(0 0, 0 100%, 100% 100%); }
-.eq .who { margin: 18px 0 0 44px; font-size: 26px; }
 /* Research: everything on one slide */
 .rf { position: absolute; top: 270px; display: flex; align-items: center; gap: 26px; }
 .rf b { font-size: 150px; line-height: .9; font-weight: 700; color: var(--accent); letter-spacing: -.03em; }
@@ -335,21 +328,13 @@ nav#nav button.on { background: rgba(255, 255, 255, .22); }
 .sx.alt { background: rgba(255, 255, 255, .1); }
 .sxt { position: absolute; top: 770px; font-size: 26px; line-height: 1.25; font-weight: 700; }
 /* Live prototype */
-.plbl { position: absolute; left: 160px; top: 170px; }
-.pcap { position: absolute; left: 160px; top: 320px; width: 880px; }
-.pcap .ptag { display: inline-block; margin-bottom: 34px; padding: 10px 24px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 26px; font-weight: 700; }
-.pcap h3 { font-size: 84px; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
-.pcap p { margin-top: 26px; font-size: 38px; line-height: 1.3; color: var(--mute); text-wrap: balance; }
-.chips { position: absolute; left: 160px; top: 870px; display: flex; gap: 14px; }
-.chip { padding: 12px 26px; border-radius: 999px; border: 2px solid var(--line); color: var(--mute); font-size: 26px; font-weight: 700; transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
-.chip.at { background: var(--accent); border-color: var(--accent); color: #fff; }
 .device { position: absolute; background: #0d0f14; box-shadow: 0 40px 100px rgba(0, 0, 0, .5), inset 0 0 0 2px #2a2f3a; cursor: auto; }
 .device .scr { position: absolute; overflow: hidden; background: #fff center top / cover no-repeat; }
 .device iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
-.device.phone { left: 1240px; top: 96px; width: 422px; height: 888px; border-radius: 64px; }
+.device.phone { left: 749px; top: 96px; width: 422px; height: 888px; border-radius: 64px; }
 .device.phone .scr { left: 16px; top: 22px; width: 390px; height: 844px; border-radius: 48px; }
 .device.phone iframe { width: 390px; height: 844px; }
-.device.kiosk { left: 1215px; top: 36px; width: 620px; height: 1262px; background: none; box-shadow: none; scale: .8; transform-origin: 0 0; }
+.device.kiosk { left: 712px; top: 36px; width: 620px; height: 1262px; background: none; box-shadow: none; scale: .8; transform-origin: 0 0; }
 .kio { position: relative; width: 596px; margin: 12px; display: flex; flex-direction: column; align-items: center; }
 .ksign { width: 596px; height: 64px; display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 22px 22px 0 0; background: #143c8a; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .02em; }
 .ksign img { height: 34px; width: auto; padding: 4px 8px; border-radius: 4px; background: #fff; }
@@ -373,14 +358,9 @@ nav#nav button.on { background: rgba(255, 255, 255, .22); }
 .closeb { background: var(--box); text-align: center; }
 body { transition: background-color .3s ease; }
 body.bluebg { background: var(--box); transition: background-color .4s ease .8s; }
-.closeb .brandrow { left: 0; right: 0; top: 150px; justify-content: center; }
-.closeb .brandrow .x { color: rgba(255, 255, 255, .6); }
-.closeb .brandrow .yr { border-color: rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .8); }
-.cl-big { position: absolute; left: 0; right: 0; top: 330px; font-size: 240px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
-.cl-sub { position: absolute; left: 0; right: 0; top: 590px; font-size: 64px; font-weight: 700; color: rgba(255, 255, 255, .72); }
-.cl-inn { position: absolute; left: 0; right: 0; top: 730px; display: flex; justify-content: center; gap: 18px; }
-.cl-inn span { padding: 14px 32px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .45); font-size: 32px; font-weight: 700; }
-.cl-thx { position: absolute; left: 0; right: 0; top: 860px; font-size: 96px; font-weight: 700; }
+.cl-big { position: absolute; left: 0; right: 0; top: 270px; font-size: 240px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.cl-sub { position: absolute; left: 0; right: 0; top: 530px; font-size: 64px; font-weight: 700; color: rgba(255, 255, 255, .72); }
+.cl-thx { position: absolute; left: 0; right: 0; top: 750px; font-size: 72px; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }
@@ -403,32 +383,31 @@ body.bluebg { background: var(--box); transition: background-color .4s ease .8s;
 
   <section class="scene" id="cover" data-title="One JYSK" data-photo="1:hero" data-gap="120"
     data-notes="JYSK already sells through its website and its stores. We looked at how those channels could work as one, so a customer can start anywhere and finish anywhere. In the next eight minutes: what we did, what we found, the concept it led to, and what it could be worth to JYSK.">
-    <div class="brandrow rv"><img src="presentation/logo.svg" alt="JYSK" /><span class="x">×</span><span>DICON</span><span class="yr">2027</span></div>
+    <div class="brandrow rv"><img src="presentation/logo.svg" alt="JYSK" /><span class="x">×</span><span>DICON</span></div>
     <h1 class="hero"><span class="rv">One JYSK.</span><span class="rv">One connected</span><span class="rv">journey.</span></h1>
     <p class="hsub rv">Connecting digital discovery with physical shopping.</p>
     <p class="team rv">Digital Concept Development · <span class="ph" contenteditable="true" spellcheck="false" data-edit="team">Team [number]</span></p>
   </section>
 
-  <section class="scene" id="process" data-title="Process" data-steps="3" data-cls="2:open 2:drawn 3:focus" data-gap="70"
-    data-notes="We worked in five steps. We started with customers: interviews, a survey and ten other retailers. That gave us five insights. We brainstormed fifteen ideas, narrowed them to three concepts, and built it as a working prototype on the phone and on an in-store kiosk. [click] We also talked to an employee in a JYSK store. Customers often show them screenshots from the website and ask where the products are. The customer has already found the product online; the store just can't show them where it is.">
+  <section class="scene" id="process" data-title="Process" data-steps="2" data-cls="2:open 2:drawn" data-gap="70"
+    data-notes="We worked in five steps. We started with customers: interviews, a survey and ten other retailers. That gave us five insights. We brainstormed fifteen ideas, narrowed them to three concepts, and built them as a working prototype on the phone and on an in-store kiosk.">
     <h2 class="tt"><span class="rv">From research <em>to prototype.</em></span></h2>
     <svg class="draw" viewBox="0 0 1920 1080" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path pathLength="1" d="M300 600 H1620"/></svg>
     <i class="pdot rv pop" data-s="2" style="--n:300px"></i>
     <p class="pn rv" data-s="2" style="--n:300px">Research</p>
     <p class="pf rv" data-s="2" style="--n:300px">Interviews, retailers, a survey</p>
-    <i class="pdot later rv pop" data-s="2" style="--n:630px"></i>
-    <p class="pn later rv" data-s="2" style="--n:630px">Insights</p>
-    <p class="pf later rv" data-s="2" style="--n:630px">5 findings</p>
-    <i class="pdot later rv pop" data-s="2" style="--n:960px"></i>
-    <p class="pn later rv" data-s="2" style="--n:960px">Ideas</p>
-    <p class="pf later rv" data-s="2" style="--n:960px">15 ideas on one board</p>
-    <i class="pdot later rv pop" data-s="2" style="--n:1290px"></i>
-    <p class="pn later rv" data-s="2" style="--n:1290px">Concept</p>
-    <p class="pf later rv" data-s="2" style="--n:1290px">3 concepts</p>
-    <i class="pdot later rv pop" data-s="2" style="--n:1620px"></i>
-    <p class="pn acc later rv" data-s="2" style="--n:1620px">Prototype</p>
-    <p class="pf later rv" data-s="2" style="--n:1620px">On the phone and the kiosk</p>
-    <div class="eq rv" data-s="3"><p class="ebub">Customers often show screenshots from the website and ask where the products are.</p><p class="who">JYSK store employee · interview, paraphrased</p></div>
+    <i class="pdot rv pop" data-s="2" style="--n:630px"></i>
+    <p class="pn rv" data-s="2" style="--n:630px">Insights</p>
+    <p class="pf rv" data-s="2" style="--n:630px">5 findings</p>
+    <i class="pdot rv pop" data-s="2" style="--n:960px"></i>
+    <p class="pn rv" data-s="2" style="--n:960px">Ideas</p>
+    <p class="pf rv" data-s="2" style="--n:960px">15 ideas on one board</p>
+    <i class="pdot rv pop" data-s="2" style="--n:1290px"></i>
+    <p class="pn rv" data-s="2" style="--n:1290px">Concept</p>
+    <p class="pf rv" data-s="2" style="--n:1290px">3 concepts</p>
+    <i class="pdot rv pop" data-s="2" style="--n:1620px"></i>
+    <p class="pn acc rv" data-s="2" style="--n:1620px">Prototype</p>
+    <p class="pf rv" data-s="2" style="--n:1620px">On the phone and the kiosk</p>
   </section>
 
   <section class="scene" id="research" data-title="Research" data-steps="3" data-cls="2:open" data-gap="60"
@@ -509,28 +488,13 @@ The value is not in each feature, but in how they work together. Let us show you
     <p class="slogan rv" data-s="3"><span>Discover anywhere.</span><span>Find anywhere.</span><span>Continue anywhere.</span></p>
   </section>
 
-  <section class="scene" id="protoPhone" data-title="Prototype · phone" data-steps="7" data-proto="1:product 2:search?photo=chairTable 3:storeMode 4:storeMap 5:directions 6:scan 7:details" data-gap="120"
-    data-notes="Here is the concept, live. It starts at home on JYSK.dk with the PURHUS chair. [click] If you don't know the name, search with a photo. It lands on the same results as a typed search: the closest match first, then the rest of the range and what goes with it. [click] Choose your store and the page switches to store mode. [click] The map shows where the chair is on display, with suggestions nearby. [click] Walk straight to it. [click] At the chair, tap or scan the price tag. [click] Stock in this store, the warehouse location, and the choice to buy in store, online or save it for later.">
-    <p class="label plbl rv">Live prototype · on the phone</p>
-    <div class="pcap rv" data-s="1" data-out="2" data-delay="200"><span class="ptag">At home</span><h3>It starts on JYSK.dk.</h3><p>The PURHUS chair on the product page.</p></div>
-    <div class="pcap rv" data-s="2" data-out="3" data-delay="200"><span class="ptag">Visual Search</span><h3>Don't know the name? Use a photo.</h3><p>Same results page as typing: best match first, then what goes with it.</p></div>
-    <div class="pcap rv" data-s="3" data-out="4" data-delay="200"><span class="ptag">Find in Store</span><h3>Choose your store.</h3><p>The product page switches to store mode.</p></div>
-    <div class="pcap rv" data-s="4" data-out="5" data-delay="200"><span class="ptag">Find in Store</span><h3>See where it is.</h3><p>Store map, nearby suggestions and missions.</p></div>
-    <div class="pcap rv" data-s="5" data-out="6" data-delay="200"><span class="ptag">Find in Store</span><h3>Walk straight to it.</h3><p>Directions to display D4.</p></div>
-    <div class="pcap rv" data-s="6" data-out="7" data-delay="200"><span class="ptag">Scan &amp; Tap</span><h3>Tap the price tag.</h3><p>The shelf tag opens the product on the phone.</p></div>
-    <div class="pcap rv" data-s="7" data-delay="200"><span class="ptag">Scan &amp; Tap</span><h3>Decide with everything in hand.</h3><p>Stock here, warehouse location, buy now or later.</p></div>
-    <div class="chips rv"><span class="chip" data-on="2">Visual Search</span><span class="chip" data-on="3,4,5">Find in Store</span><span class="chip" data-on="6,7">Scan &amp; Tap</span></div>
+  <section class="scene" id="protoPhone" data-title="Prototype · phone" data-steps="1" data-proto="1:product" data-gap="120"
+    data-notes="Here is the concept, live. It starts at home on JYSK.dk with the PURHUS chair. If you don't know the name, search with a photo. It lands on the same results as a typed search: the closest match first, then the rest of the range and what goes with it. Choose your store and the page switches to store mode. The map shows where the chair is on display, with suggestions nearby. Walk straight to it. At the chair, tap or scan the price tag. Stock in this store, the warehouse location, and the choice to buy in store, online or save it for later.">
     <div class="device phone rv rise"><div class="scr" style="background-image:url(presentation/screens/product.jpg)"><iframe data-first="product" title="JYSK prototype" tabindex="-1"></iframe></div></div>
   </section>
 
-  <section class="scene" id="protoKiosk" data-title="Prototype · kiosk" data-steps="4" data-proto="1:kioskHome 2:kioskSearch 3:kioskScan 4:kioskRoute" data-gap="120"
-    data-notes="Not everyone starts on their phone. In the store, the kiosk does the same job. [click] Search what is on display in this store. [click] Show a photo, or the QR of your wishlist. [click] Get the route on the map, and scan the QR to take it with you on your phone. Both ways in end at the same product.">
-    <p class="label plbl rv">Live prototype · in the store</p>
-    <div class="pcap rv" data-s="1" data-out="2" data-delay="200"><span class="ptag">In the store</span><h3>No phone? Start at the kiosk.</h3><p>A store guide by the entrance.</p></div>
-    <div class="pcap rv" data-s="2" data-out="3" data-delay="200"><span class="ptag">Find in Store</span><h3>Search what's here.</h3><p>What is on display in this store, with display codes.</p></div>
-    <div class="pcap rv" data-s="3" data-out="4" data-delay="200"><span class="ptag">Visual Search</span><h3>Show a photo or your wishlist.</h3><p>No account needed for photos.</p></div>
-    <div class="pcap rv" data-s="4" data-delay="200"><span class="ptag">Find in Store</span><h3>Take the route along.</h3><p>Follow the map, or scan the QR to continue on your phone.</p></div>
-    <div class="chips rv"><span class="chip" data-on="3">Visual Search</span><span class="chip" data-on="2,4">Find in Store</span><span class="chip" data-on="">Scan &amp; Tap</span></div>
+  <section class="scene" id="protoKiosk" data-title="Prototype · kiosk" data-steps="1" data-proto="1:kioskHome" data-gap="120"
+    data-notes="Not everyone starts on their phone. In the store, the kiosk does the same job. Search what is on display in this store. Show a photo, or the QR of your wishlist. Get the route on the map, and scan the QR to take it with you on your phone. Both ways in end at the same product.">
     <div class="device kiosk rv rise"><div class="kio"><div class="ksign"><img src="presentation/logo.svg" alt="" /><span>Find it here</span></div><div class="kscr"><div class="scr" style="background-image:url(presentation/screens/kioskHome.jpg)"><iframe data-first="kioskHome" title="JYSK prototype" tabindex="-1"></iframe></div></div><div class="kdock"><span class="kscan"><i></i>QR &amp; photo scanner</span><span class="kprint"><i></i>Receipt printer</span></div><div class="kfoot"></div></div></div>
   </section>
 
@@ -544,13 +508,11 @@ The value is not in each feature, but in how they work together. Let us show you
     <div class="vrow rv" data-s="2" data-delay="440" style="top:774px"><p class="vi">Employee dependency</p><svg class="ic va"><use href="#i-arrow"/></svg><div><h3>Staff time for real advice</h3><p>Routine “where is it?” questions go to the kiosk and phone.</p></div></div>
   </section>
 
-  <section class="scene closeb" id="closeb" data-title="Closing" data-steps="2" data-gap="140"
-    data-notes="Three concepts, one connected JYSK: discover anywhere, find anywhere, continue anywhere. Thank you.">
-    <div class="brandrow rv"><img src="presentation/logo.svg" alt="JYSK" /><span class="x">×</span><span>DICON</span><span class="yr">2027</span></div>
+  <section class="scene closeb" id="closeb" data-title="Closing" data-steps="1" data-gap="140"
+    data-notes="One JYSK, one connected journey. Thank you for your attention.">
     <h2 class="cl-big rv rise">One JYSK.</h2>
     <p class="cl-sub rv">One connected journey.</p>
-    <p class="cl-inn"><span class="rv pop">Visual Search</span><span class="rv pop">Find in Store</span><span class="rv pop">Scan &amp; Tap</span></p>
-    <p class="cl-thx rv" data-s="2">Thank you.</p>
+    <p class="cl-thx rv">Thank you for your attention.</p>
   </section>
 
   <!-- The chair photo that travels between scenes -->
@@ -616,7 +578,6 @@ The value is not in each feature, but in how they work together. Let us show you
 
   /* ---------- Live prototype: each step moves the embedded prototype to its screen ---------- */
   const drive = (sc, step) => {
-    sc.querySelectorAll('[data-on]').forEach((el) => el.classList.toggle('at', el.dataset.on.split(',').includes(String(step))));
     if (!sc.dataset.proto) return;
     let scr = null; parseMap(sc.dataset.proto).forEach(([n, v]) => { if (step >= n) scr = v; });
     const f = sc.querySelector('iframe');

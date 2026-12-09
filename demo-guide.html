@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo click guide · JYSK prototype</title>
+<style>
+  :root { --navy: #0f1630; --blue: #143c8a; --red: #e8262b; --ink: #1d1d1f; --mute: #6b6f7b; --line: #e4e6ec; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: #f6f7f9; }
+  header { background: var(--navy); color: #fff; padding: 40px max(24px, calc(50% - 600px)) 32px; }
+  header h1 { font-size: 32px; line-height: 1.15; }
+  header p { margin-top: 10px; max-width: 760px; color: #b9c0d6; }
+  header nav { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  header a { color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); font-size: 14px; }
+  header a:hover { background: rgba(255,255,255,.1); }
+  main { padding: 32px max(24px, calc(50% - 600px)) 64px; }
+  section + section { margin-top: 56px; }
+  h2 { font-size: 24px; }
+  .sub { margin-top: 4px; color: var(--mute); }
+  .tip { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--blue); background: #fff; border-radius: 6px; max-width: 760px; }
+  ol { list-style: none; padding: 0; margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 20px; }
+  li { display: flex; flex-direction: column; gap: 10px; }
+  li img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 14px; background: #ddd; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); }
+  .kiosk li img { aspect-ratio: 540 / 960; }
+  .step { display: flex; gap: 10px; align-items: flex-start; }
+  .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+  .n.end { background: #20873e; }
+  .n.see { background: var(--mute); }
+  .step b { font-weight: 650; }
+  .say { display: block; margin-top: 2px; font-size: 14px; color: var(--mute); }
+  @media print {
+    header { padding: 0 0 12px; background: none; color: var(--ink); }
+    header p, .say { color: #555; }
+    header nav { display: none; }
+    main { padding: 12px 0; }
+    ol { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    li { break-inside: avoid; }
+    section + section { break-before: page; margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demo click guide</h1>
+  <p>Where to tap in the prototype during the live demo. Red rings mark the tap; numbers follow the order. Everything here was tapped through for real in the prototype.</p>
+  <nav><a href="./" target="_blank" rel="noopener">Open the prototype ↗</a><a href="presentation-story.html" target="_blank" rel="noopener">Open the presentation ↗</a></nav>
+</header>
+<main>
+  <section>
+    <h2>Phone · slide 8</h2>
+    <p class="sub">About 1:30. From the PURHUS product page at home to the chair in the store.</p>
+    <p class="tip">Want the fastest route on stage? At step 10, use <b>Step by step</b> and tap <b>Arrive at D4</b>: the chair page opens in about 8 seconds. The live walk on its own takes about 30.</p>
+    <ol>
+      <li><img src="presentation/demo/phone-1.jpg" alt="" /><p class="step"><span class="n">1</span><span>Tap the <b>camera</b> in the search field.<span class="say">“If you don’t know the name, search with a photo.”</span></span></p></li>
+      <li><img src="presentation/demo/phone-2.jpg" alt="" /><p class="step"><span class="n">2</span><span>Tap the <b>photo of the chairs at the table</b>. On a real phone, <b>Take a photo</b> works too.</span></p></li>
+      <li><img src="presentation/demo/phone-3.jpg" alt="" /><p class="step"><span class="n">3</span><span>Let the scan finish, then tap the first result: <b>Dining chair PURHUS · 90% match</b>.<span class="say">Scroll down first to show “More from PURHUS” and “Goes with it”.</span></span></p></li>
+      <li><img src="presentation/demo/phone-4.jpg" alt="" /><p class="step"><span class="n">4</span><span>Tap <b>Select your JYSK store</b>.</span></p></li>
+      <li><img src="presentation/demo/phone-5.jpg" alt="" /><p class="step"><span class="n">5</span><span>Tap <b>Use my location – I’m in a store now</b>.</span></p></li>
+      <li><img src="presentation/demo/phone-6.jpg" alt="" /><p class="step"><span class="n">6</span><span>Tap <b>Select store</b> on <b>JYSK Viby</b> (You are here).</span></p></li>
+      <li><img src="presentation/demo/phone-7.jpg" alt="" /><p class="step"><span class="n">7</span><span>Tap <b>In store experience</b>.<span class="say">“The page switches to store mode.”</span></span></p></li>
+      <li><img src="presentation/demo/phone-8.jpg" alt="" /><p class="step"><span class="n">8</span><span>Tap <b>Show walking directions</b>.</span></p></li>
+      <li><img src="presentation/demo/phone-9.jpg" alt="" /><p class="step"><span class="n">9</span><span>Tap <b>Start directions</b>.<span class="say">“The map shows where the chair is, with suggestions nearby.”</span></span></p></li>
+      <li><img src="presentation/demo/phone-10.jpg" alt="" /><p class="step"><span class="n">10</span><span>Tap <b>Step by step</b>.</span></p></li>
+      <li><img src="presentation/demo/phone-11.jpg" alt="" /><p class="step"><span class="n">11</span><span>Tap <b>Arrive at D4</b>, then wait: the chair page opens by itself.<span class="say">“Walk straight to it.”</span></span></p></li>
+      <li><img src="presentation/demo/phone-12.jpg" alt="" /><p class="step"><span class="n">12</span><span>Tap <b>Scan a tag</b>, top right.<span class="say">“At the chair, tap or scan the price tag.”</span></span></p></li>
+      <li><img src="presentation/demo/phone-13.jpg" alt="" /><p class="step"><span class="n">13</span><span>Tap the <b>price tag</b>.</span></p></li>
+      <li><img src="presentation/demo/phone-14.jpg" alt="" /><p class="step"><span class="n end">✓</span><span><b>Scanned at Viby J.</b> Scroll to show stock, the warehouse place and <b>Buy in store</b>.<span class="say">“Buy in store, online or save it for later.”</span></span></p></li>
+    </ol>
+  </section>
+
+  <section class="kiosk">
+    <h2>Kiosk · slide 9</h2>
+    <p class="sub">About 50 seconds. Search what’s on display, then search with a photo.</p>
+    <ol>
+      <li><img src="presentation/demo/kiosk-1.jpg" alt="" /><p class="step"><span class="n">1</span><span>Tap the search field, type <b>dining chair</b> and press <b>Enter</b>.<span class="say">“Search what is on display in this store.”</span></span></p></li>
+      <li><img src="presentation/demo/kiosk-2.jpg" alt="" /><p class="step"><span class="n">2</span><span>Tap the <b>Best match</b>: PURHUS at display D4.</span></p></li>
+      <li><img src="presentation/demo/kiosk-3.jpg" alt="" /><p class="step"><span class="n see">←</span><span>The route from the kiosk. To show the photo search too, tap <b>←</b> top left twice to get back home.</span></p></li>
+      <li><img src="presentation/demo/kiosk-4.jpg" alt="" /><p class="step"><span class="n">3</span><span>Tap <b>Search with a photo</b>.<span class="say">“Show a photo, or the QR of your wishlist.”</span></span></p></li>
+      <li><img src="presentation/demo/kiosk-5.jpg" alt="" /><p class="step"><span class="n">4</span><span>Tap <b>Prototype: simulate scan</b>.</span></p></li>
+      <li><img src="presentation/demo/kiosk-6.jpg" alt="" /><p class="step"><span class="n">5</span><span>Tap the <b>96% match</b>.</span></p></li>
+      <li><img src="presentation/demo/kiosk-7.jpg" alt="" /><p class="step"><span class="n end">✓</span><span><b>The route on the map.</b> “Scan with your phone” takes it along.<span class="say">“Both ways in end at the same product.”</span></span></p></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
