@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>One JYSK. One connected journey. · JYSK × DICON</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" />
+<style>
+/* One idea per click. A fixed 1920×1080 stage on JYSK navy, white cards, one blue accent.
+   Scenes push each other up; titles open up to make room; the chair photo travels between scenes.
+   Every animation plays once and settles. */
+:root {
+  --navy: #0b1530;
+  --white: #fff;
+  --mute: #9aa6c2;
+  --accent: #3172f5;
+  --box: #1a4fb7;
+  --ink: #1a1f2b;
+  --body: #3d4556;
+  --tile: #e8eef9;
+  --line: rgba(255, 255, 255, .14);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --move: cubic-bezier(.65, 0, .25, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --font: "Myriad Pro", Myriad, "PT Sans", Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--navy); color: var(--white); font-family: var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, blockquote, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; }
+.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+#view { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#stage { width: 1920px; height: 1080px; position: relative; flex: none; transform-origin: center; overflow: hidden; }
+
+/* ---------- Scenes and reveals ---------- */
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+.scene.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.scene.pushing { opacity: 1; visibility: visible; pointer-events: none; }
+.rv { opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity .5s ease, transform .7s var(--ease), filter .5s ease; }
+.rv.in { opacity: 1; transform: none; filter: blur(0); }
+.rv.rise { transform: translateY(90px); transition: opacity .5s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), filter .5s ease; }
+.rv.rise.in { transform: none; }
+.rv.pop { transform: scale(.85); transition: opacity .5s ease, transform .8s var(--spring), filter .5s ease; }
+.rv.pop.in { transform: none; }
+
+/* Centred title that opens upwards to make room for the content */
+.tt { position: absolute; left: 0; right: 0; top: 50%; margin: 0 auto; max-width: 1640px; text-align: center; font-size: 112px; font-weight: 700; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; transform: translateY(-50%); transition: transform .9s var(--ease); }
+.tt em { font-style: normal; color: var(--accent); }
+.open .tt { transform: translateY(calc(-50% - var(--ty, 395px))) scale(.56); }
+.tt > .rv { display: block; }
+
+.label { font-size: 24px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.src { position: absolute; left: 60px; bottom: 44px; font-size: 22px; color: var(--mute); }
+
+
+/* ---------- The travelling photo ---------- */
+#photo { position: absolute; z-index: 20; overflow: hidden; background: #ddd; box-shadow: 0 40px 100px rgba(0, 0, 0, .45);
+  transition: left 1s var(--move), top 1s var(--move), width 1s var(--move), height 1s var(--move), border-radius 1s var(--move), transform 1s var(--move), opacity .6s ease; pointer-events: none; }
+#photo.snap { transition: none; }
+#photo[data-mode="vs"] { box-shadow: none; }
+#photo > img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 45%; }
+#photo .scan { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, transparent, rgba(49, 114, 245, .45)); border-bottom: 4px solid #8fb4ff; opacity: 0; transform: translateY(-130px); }
+#photo[data-mode="vs"] .scan { animation: scanOnce 1.5s var(--move) 1s both; }
+@keyframes scanOnce { 0% { opacity: 0; transform: translateY(-130px); } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(480px); } }
+#photo .frame { position: absolute; left: 150px; top: 34px; width: 300px; height: 330px; opacity: 0; transform: scale(1.25); transition: opacity .4s ease, transform .6s var(--spring); }
+#photo .frame i { position: absolute; width: 44px; height: 44px; border: 5px solid #fff; }
+#photo .frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 16px; }
+#photo .frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 16px; }
+#photo .frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 16px; }
+#photo .frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 16px; }
+#photo[data-mode="vs"] .frame { opacity: 1; transform: none; transition-delay: 2.3s; }
+#photo .match { position: absolute; left: 22px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 10px 22px 10px 10px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 16px 36px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(30px); transition: opacity .4s ease, transform .7s var(--spring); }
+#photo .match img { width: 62px; height: 62px; object-fit: contain; border-radius: 10px; background: #f3f3f3; }
+#photo .match b { display: block; font-size: 24px; }
+#photo .match span { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px; background: #20873e; color: #fff; font-size: 17px; font-weight: 700; }
+#photo[data-mode="vs"] .match { opacity: 1; transform: none; transition-delay: 2.7s; }
+
+/* ---------- Shared bits ---------- */
+.card { position: absolute; background: var(--white); color: var(--ink); border-radius: 24px; overflow: hidden; }
+.tile { position: absolute; border-radius: 24px; overflow: hidden; background: var(--tile); }
+.tile .ph-img { position: absolute; left: 50%; top: 44px; width: 270px; transform: translateX(-50%); border-radius: 30px; box-shadow: 0 24px 60px rgba(11, 21, 48, .28); }
+.tile .ph-img.k { width: 340px; border-radius: 12px; }
+.box { position: absolute; border-radius: 20px; background: var(--box); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; }
+.pillw { display: inline-flex; align-items: center; gap: 22px; padding: 20px 46px 20px 22px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 56px; font-weight: 700; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+.pillw .dot { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 46px; }
+.draw path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--move) .3s; }
+
+/* Editable placeholders the team still has to fill */
+.ph { background: rgba(245, 196, 0, .14); outline: 2px dashed #f5c400; outline-offset: 3px; border-radius: 6px; padding: 0 .2em; }
+.ph.filled { background: none; outline: 0; padding: 0; }
+[contenteditable] { cursor: text; }
+[contenteditable]:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+/* ---------- Cover / closing ---------- */
+.brandrow { position: absolute; left: 140px; top: 120px; display: flex; align-items: center; gap: 22px; font-size: 30px; font-weight: 700; letter-spacing: .08em; }
+.brandrow img { height: 60px; width: auto; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+.brandrow .x { color: var(--mute); font-weight: 400; }
+.brandrow .yr { padding: 6px 18px; border-radius: 999px; border: 2px solid var(--line); font-size: 24px; color: var(--mute); }
+.hero { position: absolute; left: 140px; top: 290px; font-size: 136px; line-height: 1.0; font-weight: 700; letter-spacing: -.02em; }
+.hero > .rv { display: block; }
+.hero > .rv:first-child { color: var(--accent); }
+.hsub { position: absolute; left: 140px; top: 820px; width: 840px; font-size: 40px; line-height: 1.3; color: var(--mute); }
+.team { position: absolute; left: 140px; top: 950px; font-size: 26px; color: var(--mute); }
+.thanks { position: absolute; left: 140px; top: 800px; font-size: 120px; font-weight: 700; }
+.thanks .pt { color: var(--accent); }
+
+/* ---------- Research ---------- */
+.rn { position: absolute; top: 270px; width: 520px; }
+.rn b { display: block; font-size: 300px; line-height: .9; font-weight: 700; color: var(--accent); letter-spacing: -.03em; }
+.rn span { display: block; margin-top: 10px; font-size: 46px; font-weight: 700; }
+.rplus { position: absolute; left: 1300px; top: 360px; width: 500px; font-size: 44px; line-height: 1.3; color: var(--mute); }
+.rplus b { color: #fff; }
+.retail { position: absolute; left: 140px; right: 140px; top: 650px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.retail span { padding: 10px 22px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 27px; font-weight: 700; }
+.dtrow { position: absolute; left: 0; right: 0; top: 860px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+.dtrow span.step { padding: 16px 34px; border-radius: 999px; border: 2px solid var(--line); background: rgba(255, 255, 255, .05); font-size: 34px; font-weight: 700; }
+.dtrow i { color: var(--accent); font-size: 34px; font-style: normal; }
+
+/* ---------- Survey ---------- */
+.tt.top { transform: translateY(calc(-50% - var(--ty, 395px))) scale(.56); }
+.sb { top: 300px; height: 260px; font-size: 150px; line-height: 1; letter-spacing: -.02em; }
+.sb small { font-size: 76px; margin-top: 40px; }
+.sbt { position: absolute; top: 600px; font-size: 40px; line-height: 1.25; font-weight: 700; }
+
+/* ---------- Voices ---------- */
+.bub { position: relative; width: 880px; padding: 40px 50px; border-radius: 40px; border-bottom-left-radius: 12px; background: #fff; color: var(--ink); font-size: 50px; line-height: 1.25; font-weight: 700; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+.bub::after { content: ''; position: absolute; left: -24px; bottom: 18px; width: 34px; height: 38px; background: #fff; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.q { position: absolute; left: 880px; top: 400px; }
+.who { margin: 26px 0 0 40px; font-size: 30px; color: var(--mute); }
+.vtile { left: 170px; top: 290px; width: 560px; height: 640px; }
+.v2 { left: 260px; top: 360px; width: 540px; height: 300px; font-size: 190px; }
+.v3 { left: 1120px; top: 360px; width: 540px; height: 300px; font-size: 190px; }
+.vt { position: absolute; top: 700px; width: 540px; font-size: 44px; line-height: 1.25; font-weight: 700; text-align: center; }
+.trio { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 44px; }
+
+/* ---------- Problem ---------- */
+.circ { position: absolute; top: 280px; width: 440px; height: 440px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; font-weight: 700; mix-blend-mode: screen; opacity: 0; transition: transform 1.1s var(--ease), opacity .6s ease; }
+.c-ph { left: 560px; background: #1f4cc2; transform: translateX(-1100px); }
+.c-dg { left: 920px; background: #2a65e0; transform: translateX(1100px); }
+.c-ph span { transform: translateX(-60px); transition: transform 1.1s var(--ease); }
+.c-dg span { transform: translateX(60px); transition: transform 1.1s var(--ease); }
+.apart .c-ph { opacity: 1; transform: translateX(-190px); }
+.apart .c-dg { opacity: 1; transform: translateX(190px); }
+.joined .c-ph, .joined .c-dg { transform: none; }
+.joined .c-ph span { transform: translateX(-90px); }
+.joined .c-dg span { transform: translateX(90px); }
+.bolt { position: absolute; left: 920px; top: 460px; width: 80px; height: 80px; color: #f5c400; font-size: 80px; }
+.hmw { position: absolute; left: 0; right: 0; top: 770px; margin: 0 auto; width: 1500px; text-align: center; font-size: 46px; line-height: 1.3; }
+.hmw b { color: var(--accent); }
+
+/* ---------- Brainstorm ---------- */
+.iseg { position: absolute; top: 598px; left: calc(var(--n) - 132px); width: 264px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .3); rotate: var(--r); translate: 0 var(--dy); }
+.iseg::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 8px var(--navy); }
+.ins { position: absolute; left: calc(var(--n) - 230px); width: 460px; text-align: center; }
+.ins.up { bottom: 520px; }
+.ins.dn { top: 650px; }
+.ins h3 { margin: 0 0 12px; font-size: 46px; font-weight: 700; line-height: 1.1; }
+.ins p { margin: 0; font-size: 30px; line-height: 1.3; color: var(--mute); text-wrap: balance; }
+.itag { position: absolute; left: 0; right: 0; top: 905px; max-width: 1560px; margin: 0 auto; text-align: center; font-size: 40px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.itag em { font-style: normal; color: var(--accent); }
+.board { position: absolute; left: 140px; top: 320px; width: 554px; height: 606px; background: #fff; margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+.board img, .flowf img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.flowf { position: absolute; left: 180px; top: 235px; width: 1560px; height: 783px; margin: 0; border-radius: 16px; overflow: hidden; background: #eef3fb; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+.flowimg { transform-origin: 0 0; transition: transform 1.2s var(--move); }
+.z1 .flowimg { transform: translate(-60px, -78px) scale(1.8); }
+.z2 .flowimg { transform: translate(-1404px, -293px) scale(1.9); }
+.fcap { position: absolute; left: 210px; top: 930px; padding: 14px 26px; border-radius: 999px; background: #0b1530; color: #fff; font-size: 30px; font-weight: 700; }
+.bmeth { position: absolute; left: 140px; top: 850px; width: 760px; font-size: 30px; color: var(--mute); }
+.bideas { position: absolute; left: 449px; top: 222px; font-size: 48px; font-weight: 700; }
+.sticky { position: absolute; left: var(--x); top: var(--y); width: 190px; height: 190px; padding: 18px 16px; border-radius: 4px; color: var(--ink); font-size: 23px; line-height: 1.2; font-weight: 700; text-wrap: pretty; box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+  transform: rotate(var(--r)) scale(.6); transition: opacity .5s ease, transform .7s var(--spring), left 1s var(--move), top 1s var(--move); }
+.sticky.in { transform: rotate(var(--r)); }
+.clustered .sticky.in { left: var(--cx); top: var(--cy); transform: rotate(var(--cr)) scale(.7); }
+.clustered .sticky.key { z-index: 2; }
+.clustered .sticky.park.in { opacity: 0; transform: rotate(var(--cr)) scale(.6); }
+.bpill { position: absolute; top: 320px; width: 300px; padding: 18px 0; border-radius: 999px; background: #fff; color: var(--ink); text-align: center; font-size: 30px; font-weight: 700; }
+/* ---------- Back to the store ---------- */
+.olbl { position: absolute; left: 1000px; top: 290px; }
+.obs { position: absolute; left: 1000px; top: 340px; width: 780px; }
+.obs li { padding: 28px 0; border-top: 2px solid var(--line); font-size: 40px; font-weight: 700; }
+
+/* ---------- Concept ---------- */
+.ccard { top: 250px; width: 480px; height: 620px; }
+.ccard .tile { left: 0; top: 0; width: 480px; height: 480px; border-radius: 0; }
+.ccard .t { position: absolute; left: 32px; right: 32px; top: 506px; }
+.ccard .n { font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--box); }
+.ccard h3 { margin-top: 6px; font-size: 44px; line-height: 1.1; font-weight: 700; }
+.slogan { position: absolute; left: 0; right: 0; top: 960px; display: flex; justify-content: center; gap: 60px; font-size: 42px; font-weight: 700; }
+.open3 .draw path { stroke-dashoffset: 0; }
+
+/* ---------- Validation ---------- */
+.drop { position: absolute; top: 300px; width: 700px; height: 420px; border-radius: 24px; border: 3px dashed rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .04) center/contain no-repeat; display: grid; place-items: center; text-align: center; color: var(--mute); font-size: 26px; cursor: pointer; transition: border-color .2s, background-color .2s, opacity .5s ease, transform .7s var(--ease), filter .5s ease; }
+.drop:hover, .drop.over { border-color: var(--accent); background-color: rgba(49, 114, 245, .1); }
+.drop .ic { font-size: 60px; display: block; margin: 0 auto 12px; }
+.drop.has { border: 0; background-color: #fff; }
+.drop.has .hint { display: none; }
+.drop .clear { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 24px; display: none; }
+.drop.has .clear { display: block; }
+.dl { position: absolute; top: 250px; font-size: 26px; }
+.varrow { position: absolute; left: 920px; top: 470px; font-size: 80px; color: var(--accent); }
+.tli { position: absolute; left: 0; right: 0; top: 790px; display: flex; justify-content: center; gap: 40px; }
+.tli > div { width: 520px; text-align: center; }
+.tli b { display: inline-block; padding: 14px 40px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 40px; }
+.tli p { margin-top: 18px; font-size: 28px; color: var(--mute); }
+
+/* ---------- Value: two columns ---------- */
+.col { position: absolute; top: 150px; width: 780px; transition: transform 1s var(--ease), opacity .7s ease; }
+.col.l { left: 150px; transform: translateX(420px); }
+.col.r { left: 1000px; opacity: 0; transform: translateX(180px); }
+.two .col.l { transform: none; }
+.two .col.r { opacity: 1; transform: none; }
+.col h2 { font-size: 76px; line-height: 1.05; font-weight: 700; margin-bottom: 40px; }
+.col.r h2 { color: var(--accent); }
+.checks li { padding: 24px 0; border-top: 2px solid var(--line); font-size: 40px; font-weight: 700; }
+.measure { position: absolute; left: 0; right: 0; top: 900px; display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 34px; font-weight: 700; }
+.measure .label { margin-right: 14px; }
+.measure span.m { padding: 14px 32px; border-radius: 999px; background: #fff; color: var(--ink); }
+
+/* ---------- Live intro ---------- */
+.lt { top: 300px; width: 460px; height: 520px; }
+.lname { position: absolute; top: 850px; width: 460px; text-align: center; font-size: 60px; font-weight: 700; }
+.open2 .draw path { stroke-dashoffset: 0; }
+.protolink { position: absolute; left: 0; right: 0; top: 965px; width: max-content; margin: 0 auto; padding: 12px 28px; border-radius: 999px; border: 2px solid var(--line); color: #fff; font-size: 26px; font-weight: 700; text-decoration: none; }
+.protolink:hover { background: rgba(255, 255, 255, .08); }
+
+/* ---------- Controls ---------- */
+nav#nav { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--mute); opacity: .3; transition: opacity .3s; z-index: 40; }
+nav#nav:hover, nav#nav:focus-within { opacity: 1; }
+body.idle nav#nav { opacity: 0 !important; pointer-events: none; }
+body.idle, body.idle #view { cursor: none; }
+nav#nav button, nav#nav a { color: #fff; text-decoration: none; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; padding: 6px 14px; }
+nav#nav button.on { background: rgba(255, 255, 255, .22); }
+#count { font-variant-numeric: tabular-nums; min-width: 60px; text-align: center; }
+
+#notes { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; max-height: 40vh; overflow: auto; padding: 24px 40px 70px; background: #fff; color: var(--ink); box-shadow: 0 -20px 50px rgba(0, 0, 0, .35); transform: translateY(100%); visibility: hidden; transition: transform .5s var(--ease), visibility .5s; cursor: auto; }
+#notes.open { transform: none; visibility: visible; }
+.xbtn { position: absolute; right: 24px; top: 18px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; line-height: 1; transition: background .2s; }
+#notes .xbtn { color: var(--ink); background: #eef1f7; }
+#notes .xbtn:hover { background: #dde3ee; }
+#overview .xbtn { position: static; color: #fff; background: rgba(255, 255, 255, .1); }
+#overview .xbtn:hover { background: rgba(255, 255, 255, .2); }
+#notes .k { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--box); }
+#notes h4 { margin: 6px 0 10px; font-size: 22px; }
+#notes p { font-size: 20px; line-height: 1.55; color: var(--body); max-width: 1100px; white-space: pre-line; }
+
+#overview { position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 40px 48px 100px; background: var(--navy); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; cursor: auto; }
+#overview.open { opacity: 1; visibility: visible; }
+#overview header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+#overview header h2 { font-size: 28px; }
+#overview .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px; }
+.thumb { text-align: left; color: #fff; opacity: 0; transform: translateY(24px); }
+#overview.open .thumb { animation: thumbIn .5s var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
+@keyframes thumbIn { to { opacity: 1; transform: none; } }
+.thumb .fr { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--navy); box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s var(--ease); }
+.thumb:hover .fr { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--accent); }
+.thumb.cur .fr { box-shadow: 0 0 0 3px #fff; }
+.thumb .fr > .clone { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+.thumb .cap { margin-top: 10px; font-size: 16px; font-weight: 700; }
+.thumb .cap b { color: var(--accent); margin-right: 8px; }
+.static, .static * { transition: none !important; animation: none !important; }
+
+
+/* =========================================================
+   More motion: only when <body class="more"> (presentation-animated.html).
+   Same deck; words rise, items enter with direction, scenes stack. Still once, never looping.
+   ========================================================= */
+.more .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
+.more .w > span { display: inline-block; transform: translateY(108%); transition: transform .9s var(--ease); transition-delay: calc(var(--dl, 0ms) + var(--i) * 45ms); }
+.more .rv.in .w > span { transform: none; }
+.more .tt > .rv, .more .thanks, .more .col h2.rv { filter: none; transform: none; }
+.more .hero > .rv { filter: none; transform: translateY(80px); clip-path: inset(0 0 100% 0); transition: opacity .3s ease, transform 1.1s var(--ease), clip-path 1.1s var(--ease); }
+.more .hero > .rv.in { transform: none; clip-path: inset(-20% -5% -20% 0); }
+.more .brandrow.rv { filter: none; transform: translateX(-80px); }
+.more .brandrow.rv.in { transform: none; }
+.more .q.rv { filter: none; transform: translateX(110px); }
+.more .q.rv.gone { transform: translateX(-110px); }
+.more .q.rv.in { transform: none; }
+.more .sbt.rv { filter: none; transform: translateY(40px); }
+.more .sbt.rv.in { transform: none; }
+.more .vtile.rv { filter: none; transform: translateY(70px) rotate(4deg); }
+.more .vtile.rv.gone { transform: translateY(-40px) rotate(-3deg); }
+.more .vtile.rv.in { transform: none; }
+.more .box.bump { animation: bump .6s var(--spring); }
+@keyframes bump { 35% { transform: scale(1.07); } }
+.more .rn.rv { filter: none; transform: translateY(160px) scale(.9); }
+.more .rn.rv.in { transform: none; }
+.more .ccard.rv.rise, .more .card.rv.rise { filter: none; transform: perspective(1400px) translateY(150px) rotateX(26deg); transform-origin: 50% 100%; }
+.more .ccard.rv.rise.in, .more .card.rv.rise.in { transform: none; }
+.more .lt.rv { filter: none; transform: translateY(90px) rotate(-4deg); }
+.more .lt.rv.in { transform: none; }
+.more .col.l .checks li.rv { filter: none; transform: translateX(-80px); }
+.more .col.r .checks li.rv { filter: none; transform: translateX(80px); }
+.more .checks li.rv.in { transform: none; }
+.more .retail .rv { transform: translateY(40px) scale(.6); }
+.more .retail .rv.in { transform: none; }
+.more .joined .circ { animation: glowOnce 1.1s ease .8s both; }
+@keyframes glowOnce { 45% { filter: brightness(1.45); } }
+.more .bolt.rv.in { animation: shakeOnce .7s ease 1s both; }
+@keyframes shakeOnce { 20% { transform: rotate(-14deg) scale(1.15); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-6deg); } }
+.more .drop.rv { filter: none; transform: translateY(80px); }
+.more .drop.rv.in { transform: none; }
+.more #photo { transition: left 1.1s cubic-bezier(.5, 1.25, .45, 1), top 1.1s cubic-bezier(.5, 1.25, .45, 1), width 1s var(--move), height 1s var(--move), border-radius 1s var(--move), transform 1.1s var(--spring), opacity .6s ease; }
+.more #photo.snap { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3.5 9 5 4h14l1.5 5M3.5 9h17M3.5 9v1a2.8 2.8 0 0 0 5.7 0V9m0 1a2.8 2.8 0 0 0 5.6 0V9m0 1a2.8 2.8 0 0 0 5.7 0V9M5 13.5V21h14v-7.5M10 21v-5h4v5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+</svg>
+
+<div id="view">
+<div id="stage">
+
+  <!-- ============ Cover ============ -->
+  <section class="scene" id="cover" data-title="One JYSK" data-photo="1:hero" data-gap="120"
+    data-notes="JYSK already operates across physical and digital channels. Our challenge was to explore how these channels could work better together, creating one continuous shopping experience for customers.">
+    <div class="brandrow rv"><img src="presentation/logo.svg" alt="JYSK" /><span class="x">×</span><span>DICON</span><span class="yr">2027</span></div>
+    <h1 class="hero"><span class="rv">One JYSK.</span><span class="rv">One connected</span><span class="rv">journey.</span></h1>
+    <p class="hsub rv">Connecting digital discovery with physical shopping.</p>
+    <p class="team rv">Digital Concept Development · <span class="ph" contenteditable="true" spellcheck="false" data-edit="team">Team [number]</span></p>
+  </section>
+
+  <!-- ============ Research ============ -->
+  <section class="scene" id="research" data-title="Research" data-steps="4" data-cls="2:open" data-gap="140"
+    data-notes="We followed the design thinking methodology, combining competitor research, customer journey mapping, surveys, customer interviews, employee insights and store observations. This allowed us to understand both the customer perspective and JYSK's existing omnichannel experience.">
+    <h2 class="tt"><span class="rv">Understanding before <em>designing.</em></span></h2>
+    <div class="rn rv rise" data-s="2" style="left:180px"><b data-num="8">8</b><span>customer interviews</span></div>
+    <div class="rn rv rise" data-s="2" style="left:740px"><b data-num="10">10</b><span>retailers researched</span></div>
+    <p class="rplus rv" data-s="2">Plus a <b>customer survey</b>, <b>store observations</b> and an <b>employee interview</b>.</p>
+    <p class="retail"><span class="rv pop" data-s="3">IKEA</span><span class="rv pop" data-s="3">Decathlon</span><span class="rv pop" data-s="3">Zara</span><span class="rv pop" data-s="3">Nike</span><span class="rv pop" data-s="3">Best Buy</span><span class="rv pop" data-s="3">John Lewis</span><span class="rv pop" data-s="3">Sephora</span><span class="rv pop" data-s="3">Nordstrom</span><span class="rv pop" data-s="3">World Market</span><span class="rv pop" data-s="3">UNIQLO</span></p>
+    <div class="dtrow"><span class="step rv" data-s="4">Empathise</span><i class="rv" data-s="4">→</i><span class="step rv" data-s="4">Define</span><i class="rv" data-s="4">→</i><span class="step rv" data-s="4">Ideate</span><i class="rv" data-s="4">→</i><span class="step rv" data-s="4">Prototype</span><i class="rv" data-s="4">→</i><span class="step rv" data-s="4">Test</span></div>
+  </section>
+
+  <!-- ============ Survey: barriers ============ -->
+  <section class="scene" id="survey" data-title="Survey · barriers" data-gap="110"
+    data-notes="Our survey revealed that availability, price, product identification and access to advice are important barriers.">
+    <h2 class="tt top"><span class="rv">Where the customer journey <em>breaks.</em></span></h2>
+    <div class="box sb rv pop" style="left:140px;width:380px"><span data-num="86">86</span><small>%</small></div>
+    <p class="sbt rv" style="left:140px;width:380px">abandon a purchase because of availability</p>
+    <div class="box sb rv pop" style="left:560px;width:380px"><span data-num="71">71</span><small>%</small></div>
+    <p class="sbt rv" style="left:560px;width:380px">abandon a purchase because of price</p>
+    <div class="box sb rv pop" style="left:980px;width:380px"><span data-num="71">71</span><small>%</small></div>
+    <p class="sbt rv" style="left:980px;width:380px">can't find the same product across channels</p>
+    <div class="box sb rv pop" style="left:1400px;width:380px"><span data-num="57">57</span><small>%</small></div>
+    <p class="sbt rv" style="left:1400px;width:380px">find it hard to get advice</p>
+    <p class="src rv"><span class="ph" contenteditable="true" spellcheck="false" data-edit="survey-note">Preliminary survey figures</span></p>
+  </section>
+
+  <!-- ============ Survey: what customers already do ============ -->
+  <section class="scene" id="survey2" data-title="Survey · behaviour" data-gap="130"
+    data-notes="However, we also discovered that customers already use digital tools, take photos and seek assistance to overcome these problems. This showed us an opportunity to better connect their existing shopping behaviours.">
+    <h2 class="tt top"><span class="rv">How customers <em>already cope.</em></span></h2>
+    <div class="box sb rv pop" style="left:160px;width:480px"><span data-num="79">79</span><small>%</small></div>
+    <p class="sbt rv" style="left:160px;width:480px">use prices and offers to decide</p>
+    <div class="box sb rv pop" style="left:720px;width:480px"><span data-num="64">64</span><small>%</small></div>
+    <p class="sbt rv" style="left:720px;width:480px">ask an employee after a stockout</p>
+    <div class="box sb rv pop" style="left:1280px;width:480px"><span data-num="57">57</span><small>%</small></div>
+    <p class="sbt rv" style="left:1280px;width:480px">take photos or save products</p>
+    <p class="src rv"><span class="ph" contenteditable="true" spellcheck="false" data-edit="survey-note2">Preliminary survey figures</span></p>
+  </section>
+
+  <!-- ============ Voices ============ -->
+  <section class="scene" id="voices" data-title="Interviews" data-steps="5" data-cls="2:open" data-photo="2:quote 3:hide" data-gap="160"
+    data-notes="Our interviews confirmed that customers already combine physical and digital shopping. They use their phones to take photos, compare information and consult others. Employees also explained that customers frequently show screenshots and ask where products are located. Customers are already trying to connect these channels, but the experience is not always seamless.">
+    <h2 class="tt"><span class="rv">Customers are already connecting the channels <em>themselves.</em></span></h2>
+    <div class="q rv" data-s="2" data-out="3"><p class="bub">“I tried all the names in Danish, but I couldn't find the product online.”</p><p class="who">Laura, 21 · Customer</p></div>
+    <div class="tile vtile rv" data-s="3" data-out="4"><img class="ph-img k" src="presentation/screens/kioskHome.jpg" alt="" /></div>
+    <div class="q rv" data-s="3" data-out="4"><p class="bub">“A QR code, and a large screen to see exactly where the product is.”</p><p class="who">Jolanta, 55 · Customer</p></div>
+    <div class="tile vtile rv" data-s="4" data-out="5"><img class="ph-img" src="presentation/screens/product.jpg" alt="" /></div>
+    <div class="q rv" data-s="4" data-out="5"><p class="bub">Customers show screenshots from the website and ask where products are.</p><p class="who">Employee interview · paraphrased</p></div>
+    <div class="box v2 rv pop" data-s="5" data-out="6"><span data-num="6">6</span>/8</div>
+    <p class="vt rv" data-s="5" data-out="6" style="left:260px">use photos to decide or ask others</p>
+    <div class="box v3 rv pop" data-s="5" data-out="6"><span data-num="5">5</span>/8</div>
+    <p class="vt rv" data-s="5" data-out="6" style="left:1120px">turn to employees first when unsure</p>
+  </section>
+
+  <!-- ============ Insights ============ -->
+  <section class="scene" id="insights" data-title="Insights" data-steps="3" data-cls="2:open" data-gap="110"
+    data-notes="Putting the survey and the interviews together, five insights came out. Customers struggle to find the same products across channels. Availability and uncertainty make them abandon purchases. They want to experience products before buying. They already use photos and their phones while shopping. And they rely on staff for information and navigation. Customers are connected; their shopping experience isn't. The website helps them prepare, the store helps them decide, and the phone can connect both.">
+    <h2 class="tt"><span class="rv">Customers are connected.<br><em>Their shopping experience isn't.</em></span></h2>
+    <i class="iseg rv" data-s="2" style="--n:330px;--dy:-9px;--r:-1.6deg"></i>
+    <div class="ins up rv" data-s="2" style="--n:330px"><h3>Channel friction</h3><p>Customers struggle to find the same products across channels.</p></div>
+    <i class="iseg rv" data-s="2" style="--n:645px;--dy:7px;--r:1.2deg"></i>
+    <div class="ins dn rv" data-s="2" style="--n:645px"><h3>Purchase abandonment</h3><p>Availability and uncertainty create lost purchase opportunities.</p></div>
+    <i class="iseg rv" data-s="2" style="--n:960px;--dy:-5px;--r:-0.8deg"></i>
+    <div class="ins up rv" data-s="2" style="--n:960px"><h3>Physical confidence</h3><p>Customers want to experience products before buying.</p></div>
+    <i class="iseg rv" data-s="2" style="--n:1275px;--dy:10px;--r:1.8deg"></i>
+    <div class="ins dn rv" data-s="2" style="--n:1275px"><h3>Digital behaviour</h3><p>Customers already use photos and smartphones while shopping.</p></div>
+    <i class="iseg rv" data-s="2" style="--n:1590px;--dy:-7px;--r:-1.3deg"></i>
+    <div class="ins up rv" data-s="2" style="--n:1590px"><h3>Employee dependency</h3><p>Customers rely on staff for information and navigation.</p></div>
+    <p class="itag rv" data-s="3">The website helps customers prepare. The store helps them decide. <em>The phone can connect both.</em></p>
+  </section>
+
+  <!-- ============ Problem ============ -->
+  <section class="scene" id="problem" data-title="Problem" data-steps="3" data-cls="2:open 2:apart 3:joined"
+    data-notes="Problem statement: Customers experience friction when moving between JYSK's physical and digital channels, making it difficult to discover, identify and locate products throughout their shopping journey.
+
+We identified that the problem is not simply a lack of digital services, but the friction between existing touchpoints. This led us to our How Might We question: how can we connect JYSK's physical and digital experiences so customers can discover, find and explore products regardless of where their journey begins?">
+    <h2 class="tt"><span class="rv">Connected channels. <em>Disconnected experiences.</em></span></h2>
+    <div class="circ c-ph"><span>Physical</span></div>
+    <div class="circ c-dg"><span>Digital</span></div>
+    <svg class="ic bolt rv pop" data-s="2" data-out="3"><use href="#i-bolt"/></svg>
+    <p class="hmw rv" data-s="3"><span class="label" style="display:block;margin-bottom:16px">How might we</span>connect JYSK's physical and digital touchpoints so customers can seamlessly <b>discover, find and explore</b> products, wherever their journey begins?</p>
+  </section>
+
+  <!-- ============ Brainstorm ============ -->
+  <section class="scene" id="brainstorm" data-title="Brainstorm" data-steps="3" data-cls="2:open 3:clustered" data-gap="50"
+    data-notes="We each put ideas on a shared board, as sticky notes and reference pictures: kiosks, electronic shelf labels, in-store navigation, smart carts. Fifteen ideas in all. Grouped together, they came down to three directions, the three innovations in our concept: searching with a photo, finding the product in the store, and scanning or tapping the price tag. Five ideas we parked: the employee doorbell, the staff call button, the car-fit check, the smart cart and the remote specialist call.">
+    <h2 class="tt"><span class="rv">From questions <em>to ideas.</em></span></h2>
+    <p class="bideas rv" data-s="2" data-out="3">15 ideas</p><p class="bideas rv" data-s="3">3 directions</p>
+    <p class="sticky park rv" data-s="2" style="--x:453px;--y:315px;--r:-3deg;--cx:453px;--cy:415px;--cr:-3deg;background:#b4ecbc">Call-an-employee doorbell</p><p class="sticky key rv" data-s="2" style="--x:651px;--y:324px;--r:2.5deg;--cx:512px;--cy:430px;--cr:4deg;background:#f9aea3">Search on a screen with a photo or wishlist QR</p><p class="sticky rv" data-s="2" style="--x:868px;--y:317px;--r:-1.5deg;--cx:852px;--cy:430px;--cr:4deg;background:#b4ecbc">Shelf label lights up for your webshop pick</p><p class="sticky rv" data-s="2" style="--x:1070px;--y:326px;--r:3deg;--cx:876px;--cy:464px;--cr:-5deg;background:#d3c3f9">Shelf codes like B1 H6, shown on a big screen</p><p class="sticky park rv" data-s="2" style="--x:1287px;--y:316px;--r:-2.5deg;--cx:1287px;--cy:416px;--cr:-2.5deg;background:#b4ecbc">Will this box fit my car?</p><p class="sticky park rv" data-s="2" style="--x:445px;--y:531px;--r:2deg;--cx:445px;--cy:631px;--cr:2deg;background:#f9aea3">Button that calls staff and shows the queue</p><p class="sticky rv" data-s="2" style="--x:662px;--y:522px;--r:-3.5deg;--cx:852px;--cy:498px;--cr:4deg;background:#b4ecbc">Navigation on your phone, not a big screen</p><p class="sticky rv" data-s="2" style="--x:860px;--y:533px;--r:1.5deg;--cx:876px;--cy:532px;--cr:-5deg;background:#d3c3f9">Scan the big screen’s QR with your phone</p><p class="sticky rv" data-s="2" style="--x:1075px;--y:526px;--r:-2deg;--cx:1192px;--cy:430px;--cr:4deg;background:#b4ecbc">Reviews on the physical label</p><p class="sticky rv" data-s="2" style="--x:1279px;--y:532px;--r:3.5deg;--cx:852px;--cy:566px;--cr:4deg;background:#f9aea3">Screens per area with every variant</p><p class="sticky rv" data-s="2" style="--x:455px;--y:731px;--r:-1deg;--cx:536px;--cy:464px;--cr:-5deg;background:#b4ecbc">Fabric matching: scan a sample, find curtains</p><p class="sticky rv" data-s="2" style="--x:654px;--y:742px;--r:2.5deg;--cx:876px;--cy:600px;--cr:-5deg;background:#d3c3f9">The website’s in-store mode, with shelf numbers</p><p class="sticky park rv" data-s="2" style="--x:869px;--y:733px;--r:-3deg;--cx:869px;--cy:833px;--cr:-3deg;background:#b4ecbc">Smart shopping cart</p><p class="sticky rv" data-s="2" style="--x:1067px;--y:738px;--r:1.8deg;--cx:1216px;--cy:464px;--cr:-5deg;background:#b4ecbc">Scan QR or NFC, read it in your language</p><p class="sticky park rv" data-s="2" style="--x:1284px;--y:732px;--r:-2.2deg;--cx:1284px;--cy:832px;--cr:-2.2deg;background:#b4ecbc">Remote specialist video call</p>
+    <span class="bpill rv pop" data-s="3" data-delay="300" style="left:469px">Visual Search</span>
+    <span class="bpill rv pop" data-s="3" data-delay="300" style="left:809px">Find in Store</span>
+    <span class="bpill rv pop" data-s="3" data-delay="300" style="left:1149px">Scan &amp; Tap</span>
+  </section>
+
+  <!-- ============ User flow ============ -->
+  <section class="scene" id="flow" data-title="User flow" data-steps="4" data-cls="2:open 3-3:z1 4:z2" data-gap="80"
+    data-notes="The three ideas became one user flow with two ways in: at home on JYSK.dk, or at the kiosk in the store. In the store, the customer searches, picks a display bed and either follows the kiosk map or scans the QR to take the route on their phone. Both paths end at the bed. From there they can buy in store or online, save it for later, or find matching products.">
+    <h2 class="tt"><span class="rv">One flow, <em>two ways in.</em></span></h2>
+    <figure class="flowf rv" data-s="2"><img class="flowimg" src="presentation/user-flow.jpg" alt="JYSK omnichannel user flow" /></figure>
+    <p class="fcap rv" data-s="3" data-out="4">In store: kiosk, map or phone, then the bed</p>
+    <p class="fcap rv" data-s="4">At the bed: buy, save or keep browsing</p>
+  </section>
+
+  <!-- ============ Back to the store ============ -->
+  <section class="scene" id="store" data-title="Back to the store" data-steps="2" data-cls="2:open" data-gap="140"
+    data-notes="[Fill in] We went back to a JYSK store to observe how customers interact. What you saw them do with screens, price tags, their phones and employees, and what it meant for the concept.">
+    <h2 class="tt"><span class="rv">Back to JYSK, <em>to watch customers.</em></span></h2>
+    <div class="drop rv" data-s="2" data-drop="store" style="left:140px;top:280px;width:760px;height:540px"><div class="hint"><svg class="ic"><use href="#i-upload"/></svg>Drop a photo from the store visit</div><button class="clear" title="Remove image">×</button></div>
+    <p class="label olbl rv" data-s="2">What we observed</p>
+    <ul class="obs">
+      <li class="rv" data-s="2"><span class="ph" contenteditable="true" spellcheck="false" data-edit="o1">[Observation 1]</span></li>
+      <li class="rv" data-s="2"><span class="ph" contenteditable="true" spellcheck="false" data-edit="o2">[Observation 2]</span></li>
+      <li class="rv" data-s="2"><span class="ph" contenteditable="true" spellcheck="false" data-edit="o3">[Observation 3]</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ Concept ============ -->
+  <section class="scene" id="concept" data-title="Concept" data-steps="3" data-cls="2:open 3:open3" data-photo="2:vs" data-gap="180"
+    data-notes="Based on our research, we developed three interconnected innovations. First, visual search allows customers to discover products using images instead of product names. Second, an interactive map connects the website, in-store screens and mobile phones to help customers locate products. Third, NFC and QR codes on price tags connect physical products with digital information.
+
+The innovation is not just in these individual features, but in how they work together to create one connected experience.">
+    <h2 class="tt"><span class="rv">Three innovations.<br /><em>One connected experience.</em></span></h2>
+    <div class="card ccard rv rise" data-s="2" style="left:160px"><div class="tile"></div><div class="t"><p class="n">01 · Visual Search</p><h3>Search with images</h3></div></div>
+    <div class="card ccard rv rise" data-s="2" style="left:720px"><div class="tile"><img class="ph-img" src="presentation/screens/directions.jpg" alt="" /></div><div class="t"><p class="n">02 · Find in Store</p><h3>Interactive store map</h3></div></div>
+    <div class="card ccard rv rise" data-s="2" style="left:1280px"><div class="tile"><img class="ph-img" src="presentation/screens/scan.jpg" alt="" /></div><div class="t"><p class="n">03 · Scan &amp; Tap</p><h3>NFC &amp; QR price tags</h3></div></div>
+    <svg class="draw" viewBox="0 0 1920 1080" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path pathLength="1" d="M400 870 V915 H1520 V870 M960 915 V870"/></svg>
+    <p class="slogan rv" data-s="3"><span>Discover anywhere.</span><span>Find anywhere.</span><span>Continue anywhere.</span></p>
+  </section>
+
+  <!-- ============ Validation ============ -->
+  <section class="scene" id="validation" data-title="Validation" data-steps="3" data-cls="2:open" data-gap="160"
+    data-notes="Present the number of participants who tested the prototype, the tasks they performed and the two most important findings. Explain how those findings influenced your final design.
+
+Avoid explaining every iteration. Show the most meaningful changes visually.">
+    <h2 class="tt"><span class="rv">From assumptions to <em>improvements.</em></span></h2>
+    <p class="label dl rv" data-s="2" style="left:180px">Before testing</p>
+    <div class="drop rv" data-s="2" data-drop="before" style="left:180px"><div class="hint"><svg class="ic"><use href="#i-upload"/></svg>Drop a screenshot</div><button class="clear" title="Remove image">×</button></div>
+    <svg class="ic varrow rv pop" data-s="2"><use href="#i-arrow"/></svg>
+    <p class="label dl rv" data-s="2" style="left:1040px">After testing</p>
+    <div class="drop rv" data-s="2" data-drop="after" style="left:1040px"><div class="hint"><svg class="ic"><use href="#i-upload"/></svg>Drop a screenshot</div><button class="clear" title="Remove image">×</button></div>
+    <div class="tli">
+      <div class="rv" data-s="3"><b>Test</b><p><span class="ph" contenteditable="true" spellcheck="false" data-edit="v-test">Participants and tasks</span></p></div>
+      <div class="rv" data-s="3"><b>Learn</b><p><span class="ph" contenteditable="true" spellcheck="false" data-edit="v-learn">Feedback and friction</span></p></div>
+      <div class="rv" data-s="3"><b>Improve</b><p><span class="ph" contenteditable="true" spellcheck="false" data-edit="v-improve">Changes to the concept</span></p></div>
+    </div>
+  </section>
+
+  <!-- ============ Value ============ -->
+  <section class="scene" id="value" data-title="Value" data-steps="3" data-cls="2:two" data-gap="90"
+    data-notes="For customers, our concept aims to make shopping easier, faster and more connected. For JYSK, it could reduce repetitive employee questions, improve the use of existing digital touchpoints and reduce lost purchase opportunities.
+
+Rather than replacing employees or physical shopping, our concept supports both through digital technology. Now we would like to demonstrate how this works.">
+    <div class="col l">
+      <h2 class="rv">Better for customers.</h2>
+      <ul class="checks"><li class="rv">Easier product discovery</li><li class="rv">Less time searching</li><li class="rv">Better access to information</li><li class="rv">More confident decisions</li><li class="rv">Freedom to switch channels</li></ul>
+    </div>
+    <div class="col r">
+      <h2 class="rv" data-s="2">Better for JYSK.</h2>
+      <ul class="checks"><li class="rv" data-s="2">Potentially fewer lost sales</li><li class="rv" data-s="2">Fewer routine navigation questions</li><li class="rv" data-s="2">Better use of existing screens</li><li class="rv" data-s="2">More connected touchpoints</li><li class="rv" data-s="2">Improved customer experience</li></ul>
+    </div>
+    <div class="measure"><span class="label rv" data-s="3">Measured by</span><span class="m rv pop" data-s="3">Finding time</span><span class="m rv pop" data-s="3">Conversion</span><span class="m rv pop" data-s="3">Satisfaction</span></div>
+  </section>
+
+  <!-- ============ Live intro ============ -->
+  <section class="scene" id="live" data-title="Live prototype" data-steps="2" data-cls="2:open 2:open2" data-photo="2:disc" data-gap="200"
+    data-notes="Part 2: prototype demonstration. Follow a single customer scenario that connects all three innovations, rather than demonstrating them as separate features.">
+    <h2 class="tt"><span class="rv">From inspiration <em>to purchase.</em></span></h2>
+    <div class="tile lt rv" data-s="2" style="left:730px"><img class="ph-img k" src="presentation/screens/kioskHome.jpg" alt="" /></div>
+    <div class="tile lt rv" data-s="2" style="left:1290px"><img class="ph-img" src="presentation/screens/found.jpg" alt="" /></div>
+    <svg class="draw" viewBox="0 0 1920 1080" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path pathLength="1" d="M645 560 H715 M703 546 L717 560 L703 574"/><path pathLength="1" d="M1205 560 H1275 M1263 546 L1277 560 L1263 574"/></svg>
+    <p class="lname rv" data-s="2" style="left:170px">Discover</p>
+    <p class="lname rv" data-s="2" style="left:730px">Locate</p>
+    <p class="lname rv" data-s="2" style="left:1290px">Connect</p>
+    <a class="protolink rv" data-s="2" target="_blank" rel="noopener">Open the prototype ↗</a>
+  </section>
+
+
+  <!-- ============ Closing ============ -->
+  <section class="scene" id="close" data-title="Closing" data-steps="2" data-photo="1:hero" data-gap="120"
+    data-notes="“Our concept is not about creating three separate digital features. It is about creating one connected JYSK experience.”">
+    <div class="brandrow rv"><img src="presentation/logo.svg" alt="JYSK" /><span class="x">×</span><span>DICON</span><span class="yr">2027</span></div>
+    <h1 class="hero"><span class="rv">One JYSK.</span><span class="rv">One connected</span><span class="rv">journey.</span></h1>
+    <p class="hsub rv" data-out="2">Three innovations that work together, wherever the customer begins.</p>
+    <p class="thanks rv" data-s="2">Thank you<span class="pt">.</span></p>
+  </section>
+
+
+  <!-- The chair photo that travels between scenes -->
+  <figure id="photo" class="snap" aria-hidden="true">
+    <img src="presentation/chair-table.png" alt="" />
+    <span class="scan"></span>
+    <span class="frame"><i></i><i></i><i></i><i></i></span>
+    <div class="match"><img src="presentation/purhus-1.png" alt="" /><div><b>Dining chair PURHUS</b><span>90% match</span></div></div>
+  </figure>
+</div>
+</div>
+
+<nav id="nav" aria-label="Presentation controls">
+  <button id="prev">Prev</button><span id="count">1 / 1</span><button id="next">Next</button>
+  <button id="ovBtn" title="All slides (O)">Overview</button>
+  <button id="notesBtn" title="Speaker notes (N)">Notes</button>
+  <button id="fs" title="Full screen (F)">Full screen</button>
+  <a id="protoBtn" target="_blank" rel="noopener" title="Open the prototype in a new tab">Prototype ↗</a>
+</nav>
+<div id="notes" aria-live="polite"><button class="xbtn" id="notesX" title="Close (N)" aria-label="Close notes">×</button><p class="k">What to say</p><h4 id="notesTitle"></h4><p id="notesText"></p></div>
+<div id="overview" aria-hidden="true"><header><h2>All slides</h2><button class="xbtn" id="ovX" title="Close (Esc)" aria-label="Close overview">×</button></header><div class="grid" id="ovGrid"></div></div>
+<input type="file" id="filePick" accept="image/*" hidden />
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const view = document.getElementById('view');
+  const scenes = [...stage.querySelectorAll('.scene')];
+  const N = scenes.length;
+  const photo = document.getElementById('photo');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MORE = document.body.classList.contains('more');
+
+  /* In "more", headings rise word by word ("Thank you." letter by letter) */
+  const split = (el, chars) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    let i = 0;
+    nodes.forEach((n) => {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        (chars ? [...part] : [part]).forEach((u) => { const sp = document.createElement('span'); sp.textContent = u; sp.style.setProperty('--i', i++); w.append(sp); });
+        frag.append(w);
+      });
+      n.replaceWith(frag);
+    });
+  };
+  if (MORE) {
+    document.querySelectorAll('.tt > .rv, .col h2.rv').forEach((el) => split(el));
+    document.querySelectorAll('.thanks').forEach((el) => split(el, true));
+  }
+  let si = 0, st = 1;
+
+  /* The prototype lives next to this file; opened from disk, use the published copy. */
+  const PROTO = location.protocol === 'file:' ? 'https://diegofernandesv.github.io/JYSK/' : new URL('./', location.href).href;
+
+  document.querySelectorAll('.protolink').forEach((a) => (a.href = PROTO));
+  document.getElementById('protoBtn').href = PROTO;
+
+  const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+  addEventListener('resize', fit); fit();
+
+  const stepsOf = (sc) => +sc.dataset.steps || 1;
+  // "2:open" = from step 2 on; "3-3:kmode" = only on step 3
+  const parseMap = (str) => (str || '').split(/\s+/).filter(Boolean).map((t) => { const [n, v] = t.split(':'); const [a, b] = n.split('-'); return [+a, v, b ? +b : Infinity]; });
+  const within = (step, a, b) => step >= a && step <= b;
+
+  /* ---------- The travelling photo ---------- */
+  const PRESETS = {
+    hero: { l: 1060, t: 110, w: 720, h: 860, r: 0, rad: '28px' },
+    quote: { l: 170, t: 290, w: 560, h: 640, r: -3, rad: '24px' },
+    vs: { l: 160, t: 250, w: 480, h: 480, r: 0, rad: '24px 24px 0 0' },
+    disc: { l: 170, t: 300, w: 460, h: 520, r: 0, rad: '24px' },
+  };
+  let photoMode = null;
+  const photoFor = (sc, step) => { let m = 'hide'; parseMap(sc.dataset.photo).forEach(([n, v]) => { if (step >= n) m = v; }); return m; };
+  const setPhoto = (mode) => {
+    if (mode === photoMode) return;
+    const p = PRESETS[mode];
+    if (p) Object.assign(photo.style, { left: p.l + 'px', top: p.t + 'px', width: p.w + 'px', height: p.h + 'px', borderRadius: p.rad, transform: `rotate(${p.r}deg)`, opacity: 1 });
+    else photo.style.opacity = 0;
+    photo.dataset.mode = p ? mode : 'hide';
+    photoMode = mode;
+  };
+
+  /* ---------- Count-ups ---------- */
+  const countTo = (el, to, from) => {
+    const a = from ?? (+el.dataset.cur || 0);
+    el.dataset.cur = to;
+    const box = MORE && a !== to && el.closest('.box.in');
+    if (box) { box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump'); }
+    if (reduce || a === to) { el.textContent = to; return; }
+    const t0 = performance.now() + 250, d = 900;
+    const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / d)); el.textContent = Math.round(a + (to - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+
+
+  /* ---------- Apply a step to a scene ---------- */
+  const apply = (sc, step, entering) => {
+    sc.dataset.step = step;
+    parseMap(sc.dataset.cls).forEach(([n, c, e]) => sc.classList.toggle(c, within(step, n, e)));
+    const gap = +(sc.dataset.gap || 120);
+    let k = 0;
+    sc.querySelectorAll('.rv').forEach((el) => {
+      const a = +(el.dataset.s || 1), b = +(el.dataset.out || 1e9);
+      const on = step >= a && step < b;
+      if (on && !el.classList.contains('in')) {
+        const d = ((entering ? 380 : 160) + k * gap + (+el.dataset.delay || 0)) + 'ms'; k++;
+        el.style.transitionDelay = d; el.style.setProperty('--dl', d); el.classList.remove('gone');
+      } else if (!on) {
+        el.style.transitionDelay = '0ms'; el.style.setProperty('--dl', '0ms');
+        if (el.classList.contains('in')) el.classList.add('gone');
+      }
+      el.classList.toggle('in', on);
+    });
+    sc.querySelectorAll('[data-at]').forEach((el) => el.classList.toggle('at', +el.dataset.at === step));
+    sc.querySelectorAll('[data-vals]').forEach((el) => {
+      const vals = el.dataset.vals.split(',').map(Number), from = +(el.dataset.from || 1);
+      if (step < from) { el.dataset.cur = 0; return; }
+      countTo(el, vals[Math.min(vals.length - 1, step - from)]);
+    });
+    sc.querySelectorAll('[data-num]').forEach((el) => {
+      const holder = el.closest('.rv');
+      const visible = !holder || holder.classList.contains('in');
+      if (!visible) el.dataset.cur = 0;
+      else if (+el.dataset.cur !== +el.dataset.num) countTo(el, +el.dataset.num, 0);
+    });
+  };
+  const reset = (sc) => {
+    sc.querySelectorAll('.rv').forEach((el) => { el.classList.remove('in', 'gone'); el.style.transitionDelay = '0ms'; el.style.setProperty('--dl', '0ms'); });
+    parseMap(sc.dataset.cls).forEach(([, c]) => sc.classList.remove(c));
+    sc.querySelectorAll('[data-num],[data-vals]').forEach((el) => (el.dataset.cur = 0));
+  };
+
+  /* ---------- Push: the next scene rises and pushes the current one off the top ---------- */
+  let pushDone = null;
+  const push = (from, to, dir) => {
+    if (pushDone) pushDone();
+    const ease = 'transform 1s cubic-bezier(.65,0,.25,1)';
+    [from, to].forEach((e) => e.classList.add('pushing'));
+    to.style.transition = 'none'; to.style.transform = `translateY(${dir * 1080}px)`; void to.offsetWidth;
+    to.style.transition = ease; to.style.transform = 'translateY(0)';
+    if (MORE) {
+      from.style.transition = ease + ', opacity .9s ease';
+      from.style.transform = `translateY(${-dir * 280}px) scale(.9)`; from.style.opacity = '0';
+      to.style.zIndex = 3;
+    } else {
+      from.style.transition = ease; from.style.transform = `translateY(${-dir * 1080}px)`;
+    }
+    let t;
+    const done = () => {
+      clearTimeout(t);
+      [from, to].forEach((e) => { e.style.transition = 'none'; e.style.transform = ''; e.style.opacity = ''; e.style.zIndex = ''; e.classList.remove('pushing'); });
+      void from.offsetWidth;
+      [from, to].forEach((e) => (e.style.transition = ''));
+      if (from !== scenes[si]) reset(from);
+      pushDone = null;
+    };
+    t = setTimeout(done, 1050);
+    pushDone = done;
+  };
+
+  /* ---------- Navigation ---------- */
+  const count = document.getElementById('count');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesText = document.getElementById('notesText');
+  const update = () => {
+    const sc = scenes[si];
+    count.textContent = `${si + 1} / ${N}`;
+    notesTitle.textContent = `${String(si + 1).padStart(2, '0')} · ${sc.dataset.title || ''}`;
+    notesText.textContent = sc.dataset.notes || '';
+    history.replaceState(null, '', `#${si + 1}${st > 1 ? '.' + st : ''}`);
+  };
+  const setStep = (step, entering) => {
+    st = step;
+    const sc = scenes[si];
+    apply(sc, step, entering);
+    setPhoto(photoFor(sc, step));
+    update();
+  };
+  const goScene = (i, step, dir) => {
+    if (i < 0 || i >= N) return;
+    const from = scenes[si], to = scenes[i];
+    if (from === to) { setStep(step); return; }
+    to.classList.add('on');
+    si = i;
+    if (dir && !reduce) push(from, to, dir);
+    else reset(from);
+    from.classList.remove('on');
+    setStep(step, true);
+  };
+  const next = () => (st < stepsOf(scenes[si]) ? setStep(st + 1) : goScene(si + 1, 1, 1));
+  const prev = () => (st > 1 ? setStep(st - 1) : si > 0 && goScene(si - 1, stepsOf(scenes[si - 1]), -1));
+
+  /* ---------- Overview ---------- */
+  const ov = document.getElementById('overview');
+  const ovGrid = document.getElementById('ovGrid');
+  const sizeThumbs = () => ovGrid.querySelectorAll('.fr').forEach((f) => (f.firstChild.style.transform = `scale(${f.clientWidth / 1920})`));
+  const openOverview = () => {
+    ovGrid.innerHTML = '';
+    scenes.forEach((sc, i) => {
+      const c = sc.cloneNode(true);
+      c.removeAttribute('id');
+      c.classList.add('clone', 'on', 'static');
+      const last = stepsOf(sc);
+      parseMap(sc.dataset.cls).forEach(([n, cl, e]) => c.classList.toggle(cl, within(last, n, e)));
+      c.querySelectorAll('.rv').forEach((el) => el.classList.toggle('in', last >= +(el.dataset.s || 1) && last < +(el.dataset.out || 1e9)));
+      c.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+      c.querySelectorAll('[data-num]').forEach((el) => (el.textContent = el.dataset.num));
+      c.querySelectorAll('[data-vals]').forEach((el) => (el.textContent = el.dataset.vals.split(',').pop()));
+      const m = PRESETS[photoFor(sc, last)];
+      if (m) { const im = document.createElement('img'); im.src = 'presentation/chair-table.png'; im.style.cssText = `position:absolute;left:${m.l}px;top:${m.t}px;width:${m.w}px;height:${m.h}px;object-fit:cover;object-position:68% 45%;border-radius:${m.rad};transform:rotate(${m.r}deg)`; c.appendChild(im); }
+      const btn = document.createElement('button');
+      btn.className = 'thumb' + (i === si ? ' cur' : '');
+      btn.style.setProperty('--i', i);
+      const fr = document.createElement('div'); fr.className = 'fr'; fr.appendChild(c);
+      const cap = document.createElement('p'); cap.className = 'cap'; cap.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b>`; cap.append(sc.dataset.title || '');
+      btn.append(fr, cap);
+      btn.addEventListener('click', (e) => { e.stopPropagation(); closeOverview(); goScene(i, 1, i > si ? 1 : -1); });
+      ovGrid.appendChild(btn);
+    });
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+    document.getElementById('ovBtn').classList.add('on');
+    requestAnimationFrame(sizeThumbs);
+  };
+  const closeOverview = () => { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); document.getElementById('ovBtn').classList.remove('on'); };
+  const toggleOverview = () => (ov.classList.contains('open') ? closeOverview() : openOverview());
+  addEventListener('resize', () => ov.classList.contains('open') && sizeThumbs());
+
+  /* ---------- Notes, full screen, controls ---------- */
+  const notes = document.getElementById('notes');
+  const toggleNotes = (on) => { notes.classList.toggle('open', on); document.getElementById('notesBtn').classList.toggle('on', notes.classList.contains('open')); };
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
+  const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
+  document.getElementById('next').onclick = stop(next);
+  document.getElementById('prev').onclick = stop(prev);
+  document.getElementById('ovBtn').onclick = stop(toggleOverview);
+  document.getElementById('notesBtn').onclick = stop(() => toggleNotes());
+  document.getElementById('fs').onclick = stop(fullscreen);
+  document.getElementById('notesX').onclick = stop(() => toggleNotes(false));
+  document.getElementById('ovX').onclick = stop(closeOverview);
+
+  view.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, [contenteditable], .drop')) return;
+    next();
+  });
+
+  function onKey(e) {
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': next(); break;
+      case ' ': case 'Enter': if (t && t.closest && t.closest('button, a')) return; next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': prev(); break;
+      case 'o': case 'O': toggleOverview(); break;
+      case 'n': case 'N': toggleNotes(); break;
+      case 'f': case 'F': fullscreen(); break;
+      case 'Escape': if (ov.classList.contains('open')) closeOverview(); else toggleNotes(false); break;
+      default: return;
+    }
+    e.preventDefault();
+  }
+  addEventListener('keydown', onKey);
+
+  /* Controls and cursor rest after 2 s without the mouse */
+  let idleT;
+  const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2000); };
+  addEventListener('mousemove', wake); wake();
+
+  /* ---------- Editable placeholders, kept in this browser ---------- */
+  const KEY = 'jysk-deck:';
+  document.querySelectorAll('[data-edit]').forEach((el) => {
+    const def = el.textContent;
+    const saved = localStorage.getItem(KEY + el.dataset.edit);
+    if (saved !== null) el.textContent = saved;
+    const mark = () => el.classList.toggle('filled', el.textContent.trim() !== def.trim() && el.textContent.trim() !== '');
+    mark();
+    el.addEventListener('input', () => { localStorage.setItem(KEY + el.dataset.edit, el.textContent); mark(); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); el.blur(); } });
+  });
+
+  /* ---------- Screenshot drop zones ---------- */
+  const pick = document.getElementById('filePick');
+  let pickTarget = null;
+  const shrink = (file) => new Promise((res) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.85)); URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  const setDrop = (el, url) => { el.style.backgroundImage = url ? `url("${url}")` : ''; el.classList.toggle('has', !!url); };
+  const saveDrop = async (el, file) => {
+    if (!file || !file.type.startsWith('image/')) return;
+    const url = await shrink(file); setDrop(el, url);
+    try { localStorage.setItem(KEY + 'img-' + el.dataset.drop, url); } catch (e) { /* too big to keep */ }
+  };
+  document.querySelectorAll('[data-drop]').forEach((el) => {
+    setDrop(el, localStorage.getItem(KEY + 'img-' + el.dataset.drop));
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.clear')) { setDrop(el, null); localStorage.removeItem(KEY + 'img-' + el.dataset.drop); return; }
+      pickTarget = el; pick.click();
+    });
+    el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); saveDrop(el, e.dataTransfer.files[0]); });
+  });
+  pick.addEventListener('change', () => { if (pickTarget) saveDrop(pickTarget, pick.files[0]); pick.value = ''; });
+
+  /* ---------- Start ---------- */
+  const m = location.hash.match(/^#(\d+)(?:\.(\d+))?$/);
+  si = m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : 0;
+  const startStep = m && m[2] ? Math.min(stepsOf(scenes[si]), +m[2]) : 1;
+  scenes[si].classList.add('on');
+  // The photo slides in from the right edge the first time it appears
+  Object.assign(photo.style, { left: '1960px', top: '110px', width: '720px', height: '860px', borderRadius: '28px', opacity: 1 });
+  void photo.offsetWidth;
+  requestAnimationFrame(() => { photo.classList.remove('snap'); setStep(startStep, true); });
+  addEventListener('hashchange', () => {
+    const h = location.hash.match(/^#(\d+)(?:\.(\d+))?$/);
+    if (h && +h[1] - 1 !== si) goScene(+h[1] - 1, +h[2] || 1, +h[1] - 1 > si ? 1 : -1);
+  });
+})();
+</script>
+</body>
+</html>
